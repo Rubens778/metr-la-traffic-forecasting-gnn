@@ -1,0 +1,4 @@
+torch>=2.1
+numpy>=1.24,<3
+pandas>=2.0,<2.3
+tables>=3.8
