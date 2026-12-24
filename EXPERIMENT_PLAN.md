@@ -83,4 +83,9 @@ allowed only between seeds, for reasons of cost and not of scores. A run stopped
 a run that ends with NaN is reported as failed and not replaced by another seed.
 
 ## Changes
-None.
+1. 2026-12-24, before any run had finished. GPU: RTX 3090 (community cloud, $0.22 per hour) instead of RTX A5000, which
+   was not in stock. Timing gate: 55 s per `stt_both` epoch and 18 s per `gwn` epoch, so s = 45 and the tier is "full".
+   Two runs at a time on one GPU gave no gain, so each GPU trains one model at a time.
+2. 2026-12-24, before any run had finished. Order: two identical machines work at the same time, one on seeds 1 and 3,
+   the other on seed 2 and then `gwn_dow`. All configurations of one seed run on the same machine, in the planned order.
+   Reason: half the waiting time at the same price. Code commit 8d5464f, torch 2.15.0+cu132 and driver 580.65.06 on both.
