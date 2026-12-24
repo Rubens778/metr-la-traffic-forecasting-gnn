@@ -1,0 +1,5 @@
+# Graph WaveNet with day of week (day / 7) as a third input channel. Fallback and fairness runs only.
+extends = "gwn"
+
+[model]
+day_channel = true
