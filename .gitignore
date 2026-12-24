@@ -1,6 +1,18 @@
-checkpoints/
+# training output (large; the scores and SHA-256 are in results/)
+runs/
 logs/
+checkpoints/
+predictions/
+*.pt
+*.tar.gz
+GIT_COMMIT
+results/*smoke*
+
+# environments and caches
+.venv/
+venv/
 __pycache__/
 *.pyc
+.pytest_cache/
 .idea/
-results/*smoke*
+.vscode/

@@ -1,0 +1,16 @@
+[project]
+name = "metr-la-traffic-forecasting"
+version = "2.0.0"
+description = "Traffic speed forecasting on METR-LA: Graph WaveNet and a spatio-temporal transformer"
+requires-python = ">=3.12,<3.13"
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+py-modules = []          # scripts are run from the repository folder; nothing is installed
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
