@@ -1,0 +1,383 @@
+{
+  "note": "All finished runs. val_mae in mph at 15, 30, 60 minutes and the mean of the 12 steps, at the best epoch. code_sha256 covers train.py, src/ and configs/ at git_commit (see environment() in train.py).",
+  "runs": [
+    {
+      "run": "gwn_seed1",
+      "config": "gwn",
+      "seed": 1,
+      "val_mae": {
+        "h3": 2.4725563044296393,
+        "h6": 2.806975064467107,
+        "h12": 3.174388485017584,
+        "avg_1_12": 2.7686948966677942
+      },
+      "best_epoch": 76,
+      "epochs_run": 96,
+      "stop_reason": "early_stop",
+      "parameters": 300952,
+      "minutes": 30.6,
+      "device": "NVIDIA GeForce RTX 3090",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "git_dirty": false,
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "398441a80b87f6d9b82ac8ce61c20917898be506f83263aa4a9201eaf50bed15"
+    },
+    {
+      "run": "gwn_seed2",
+      "config": "gwn",
+      "seed": 2,
+      "val_mae": {
+        "h3": 2.4798195227261277,
+        "h6": 2.817569291652967,
+        "h12": 3.1738225982267596,
+        "avg_1_12": 2.7752556766408563
+      },
+      "best_epoch": 72,
+      "epochs_run": 92,
+      "stop_reason": "early_stop",
+      "parameters": 300952,
+      "minutes": 31.4,
+      "device": "NVIDIA GeForce RTX 3090",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "git_dirty": false,
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "922f472d2179455cca06bcac94df150dad9ba63f73ca94629b0d5a35669f9684"
+    },
+    {
+      "run": "gwn_seed3",
+      "config": "gwn",
+      "seed": 3,
+      "val_mae": {
+        "h3": 2.4814457848709055,
+        "h6": 2.8234094633788844,
+        "h12": 3.2006643292186743,
+        "avg_1_12": 2.784571493985788
+      },
+      "best_epoch": 65,
+      "epochs_run": 85,
+      "stop_reason": "early_stop",
+      "parameters": 300952,
+      "minutes": 28.2,
+      "device": "NVIDIA GeForce RTX 3090",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "git_dirty": false,
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "a317caa96726606135dd3d75c572416ae64e359b000e192805505c3926131f8c"
+    },
+    {
+      "run": "gwn_dow_seed1",
+      "config": "gwn_dow",
+      "seed": 1,
+      "val_mae": {
+        "h3": 2.4812990792864236,
+        "h6": 2.8191006531805782,
+        "h12": 3.2143822883917856,
+        "avg_1_12": 2.7882104071652267
+      },
+      "best_epoch": 48,
+      "epochs_run": 68,
+      "stop_reason": "early_stop",
+      "parameters": 300984,
+      "minutes": 23.0,
+      "device": "NVIDIA GeForce RTX 3090",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "git_dirty": false,
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "77e0dcfd376e4e36049ad210f5caf584f32842126facccb567bf01efbc0f6a5c"
+    },
+    {
+      "run": "gwn_dow_seed2",
+      "config": "gwn_dow",
+      "seed": 2,
+      "val_mae": {
+        "h3": 2.496257303237455,
+        "h6": 2.836554040440918,
+        "h12": 3.204380100192468,
+        "avg_1_12": 2.7960531035235263
+      },
+      "best_epoch": 52,
+      "epochs_run": 72,
+      "stop_reason": "early_stop",
+      "parameters": 300984,
+      "minutes": 24.8,
+      "device": "NVIDIA GeForce RTX 3090",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "git_dirty": false,
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "4a663f564fbc284d1acbf810918971ec1b731f1c60521e11e44aeee67e1d1fa4"
+    },
+    {
+      "run": "gwn_dow_seed3",
+      "config": "gwn_dow",
+      "seed": 3,
+      "val_mae": {
+        "h3": 2.4953992403642054,
+        "h6": 2.8317227812902335,
+        "h12": 3.179370670765949,
+        "avg_1_12": 2.787357381593313
+      },
+      "best_epoch": 48,
+      "epochs_run": 68,
+      "stop_reason": "early_stop",
+      "parameters": 300984,
+      "minutes": 23.6,
+      "device": "NVIDIA GeForce RTX 3090",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "git_dirty": false,
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "584d61df48bae7d6cb032c5c9a7120e2428cffcf427e33ff84821b52f5b9ceef"
+    },
+    {
+      "run": "stt_seed1",
+      "config": "stt",
+      "seed": 1,
+      "val_mae": {
+        "h3": 2.4650835971242104,
+        "h6": 2.7613426814378554,
+        "h12": 3.128035554089997,
+        "avg_1_12": 2.7378600071928405
+      },
+      "best_epoch": 25,
+      "epochs_run": 30,
+      "stop_reason": "completed",
+      "parameters": 1258932,
+      "minutes": 29.3,
+      "device": "NVIDIA GeForce RTX 3090",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "git_dirty": false,
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "28417ca3a524426054b81b5b8eee833956b663920f0a144fc4b0ed3e35f0aff7"
+    },
+    {
+      "run": "stt_seed2",
+      "config": "stt",
+      "seed": 2,
+      "val_mae": {
+        "h3": 2.481222010241711,
+        "h6": 2.776037355153329,
+        "h12": 3.147057738672215,
+        "avg_1_12": 2.7540044108153996
+      },
+      "best_epoch": 16,
+      "epochs_run": 26,
+      "stop_reason": "early_stop",
+      "parameters": 1258932,
+      "minutes": 26.4,
+      "device": "NVIDIA GeForce RTX 3090",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "git_dirty": false,
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "1871edfe44a8a67f0f8d4d29ad2eb1fe5e9a03ae87023fb7e69ae622ac3dbe50"
+    },
+    {
+      "run": "stt_seed3",
+      "config": "stt",
+      "seed": 3,
+      "val_mae": {
+        "h3": 2.456703984428037,
+        "h6": 2.760663949725524,
+        "h12": 3.1316906142431256,
+        "avg_1_12": 2.73767570109581
+      },
+      "best_epoch": 21,
+      "epochs_run": 30,
+      "stop_reason": "completed",
+      "parameters": 1258932,
+      "minutes": 28.9,
+      "device": "NVIDIA GeForce RTX 3090",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "git_dirty": false,
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "8f900472ad9ac291f80e0647b2806e468589e917dc4d26fce9326d76369d89eb"
+    },
+    {
+      "run": "stt_both_seed1",
+      "config": "stt_both",
+      "seed": 1,
+      "val_mae": {
+        "h3": 2.450386398361353,
+        "h6": 2.7337395514511105,
+        "h12": 3.091583825870684,
+        "avg_1_12": 2.712449736261672
+      },
+      "best_epoch": 28,
+      "epochs_run": 30,
+      "stop_reason": "completed",
+      "parameters": 1280856,
+      "minutes": 28.5,
+      "device": "NVIDIA GeForce RTX 3090",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "git_dirty": false,
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "b1f1a6ac569b7b0fe28d9a9c73c3e5a44437cffe8c4d413b32945ec919c69a9b"
+    },
+    {
+      "run": "stt_both_seed2",
+      "config": "stt_both",
+      "seed": 2,
+      "val_mae": {
+        "h3": 2.450187383398454,
+        "h6": 2.738653194524626,
+        "h12": 3.0936980969485526,
+        "avg_1_12": 2.715818112999353
+      },
+      "best_epoch": 26,
+      "epochs_run": 30,
+      "stop_reason": "completed",
+      "parameters": 1280856,
+      "minutes": 30.5,
+      "device": "NVIDIA GeForce RTX 3090",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "git_dirty": false,
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "e4b2232176ad7f558847e9544c7cec1ab00d520aef098e8b998b78b004cc0d03"
+    },
+    {
+      "run": "stt_both_seed3",
+      "config": "stt_both",
+      "seed": 3,
+      "val_mae": {
+        "h3": 2.458558341015591,
+        "h6": 2.7489332446098977,
+        "h12": 3.101094317091926,
+        "avg_1_12": 2.7230844275969703
+      },
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "stop_reason": "completed",
+      "parameters": 1280856,
+      "minutes": 28.9,
+      "device": "NVIDIA GeForce RTX 3090",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "git_dirty": false,
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "d05e7ba210e33b362a38a92a0fcb9f5d52ee6f72238cae5c21580d89f78b71f6"
+    },
+    {
+      "run": "stt_missing_seed1",
+      "config": "stt_missing",
+      "seed": 1,
+      "val_mae": {
+        "h3": 2.441843320439575,
+        "h6": 2.7338024553514924,
+        "h12": 3.0963915898078977,
+        "avg_1_12": 2.7109375263767372
+      },
+      "best_epoch": 25,
+      "epochs_run": 30,
+      "stop_reason": "completed",
+      "parameters": 1258956,
+      "minutes": 28.6,
+      "device": "NVIDIA GeForce RTX 3090",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "git_dirty": false,
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "3570e3495dc9aaf0d888f771d9f008ad3e3349b66f3c97925754d0e7f9b76d02"
+    },
+    {
+      "run": "stt_missing_seed2",
+      "config": "stt_missing",
+      "seed": 2,
+      "val_mae": {
+        "h3": 2.444093293953012,
+        "h6": 2.7357419218035814,
+        "h12": 3.0799363208215227,
+        "avg_1_12": 2.709097671817034
+      },
+      "best_epoch": 26,
+      "epochs_run": 30,
+      "stop_reason": "completed",
+      "parameters": 1258956,
+      "minutes": 30.1,
+      "device": "NVIDIA GeForce RTX 3090",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "git_dirty": false,
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "f2f19e652c48a196b1fd038b54b394117de817f32ffd822318c22e8e410850a8"
+    },
+    {
+      "run": "stt_missing_seed3",
+      "config": "stt_missing",
+      "seed": 3,
+      "val_mae": {
+        "h3": 2.442056500311013,
+        "h6": 2.7294750530505274,
+        "h12": 3.093159426741625,
+        "avg_1_12": 2.708172929040191
+      },
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "stop_reason": "completed",
+      "parameters": 1258956,
+      "minutes": 28.6,
+      "device": "NVIDIA GeForce RTX 3090",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "git_dirty": false,
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "8e626c8eef88f183c044e620e5de4e1cc363261282c12473c12d51f87a6c1b51"
+    },
+    {
+      "run": "stt_profile_seed1",
+      "config": "stt_profile",
+      "seed": 1,
+      "val_mae": {
+        "h3": 2.4670304585770033,
+        "h6": 2.7597875127725287,
+        "h12": 3.13125077580172,
+        "avg_1_12": 2.740189916833565
+      },
+      "best_epoch": 29,
+      "epochs_run": 30,
+      "stop_reason": "completed",
+      "parameters": 1280832,
+      "minutes": 29.4,
+      "device": "NVIDIA GeForce RTX 3090",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "git_dirty": false,
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "0128ef1f459c784c8708fca92f9404c7c794ab4fc2bf02ff1874847b897ab495"
+    },
+    {
+      "run": "stt_profile_seed2",
+      "config": "stt_profile",
+      "seed": 2,
+      "val_mae": {
+        "h3": 2.447779191893799,
+        "h6": 2.733222392314287,
+        "h12": 3.087287282487922,
+        "avg_1_12": 2.708826143694227
+      },
+      "best_epoch": 26,
+      "epochs_run": 30,
+      "stop_reason": "completed",
+      "parameters": 1280832,
+      "minutes": 30.6,
+      "device": "NVIDIA GeForce RTX 3090",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "git_dirty": false,
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "0bbdf35f0b60eca32cbfdfd89d50cc083331648a08b476bf9b5049412e5c9cf8"
+    },
+    {
+      "run": "stt_profile_seed3",
+      "config": "stt_profile",
+      "seed": 3,
+      "val_mae": {
+        "h3": 2.4555288171276812,
+        "h6": 2.744461556135166,
+        "h12": 3.1127128662273362,
+        "avg_1_12": 2.7230501815151413
+      },
+      "best_epoch": 30,
+      "epochs_run": 30,
+      "stop_reason": "completed",
+      "parameters": 1280832,
+      "minutes": 29.1,
+      "device": "NVIDIA GeForce RTX 3090",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "git_dirty": false,
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "0a70c6b77e2f62cc44adcb084f35c473592a1a705f3a4a3df353d27770e5f4be"
+    }
+  ]
+}

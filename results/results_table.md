@@ -39,6 +39,16 @@ RMSE and MAPE are in `comparisons.csv`.
 | stt_missing | stt | 60 min | -0.040, -0.065, -0.043 | -0.049 | -0.084 to -0.024 | yes |
 | stt_missing | stt | Mean of 12 steps | -0.036, -0.050, -0.024 | -0.037 | -0.058 to -0.022 | yes |
 
+## The two parts of the gain
+Mean MAE over the 12 steps and the seeds (mph). The first part is the change of backbone from `gwn` to `stt`: a
+published architecture (STAEformer style) that also reads the day of week. Only the second part is an idea of this project: missing-aware inputs together with random hiding in training (idea 2).
+No run separates the steps inside that second part, so the table does not show which of them helps.
+
+| Data | Backbone: stt - gwn | Idea: stt_missing - stt | Total: stt_missing - gwn |
+| --- | --- | --- | --- |
+| Test | -0.115 (76%) | -0.037 (24%) | -0.151 |
+| Validation | -0.033 (49%) | -0.034 (51%) | -0.067 |
+
 ## Purged test set
 The 6,827 of 6,850 test windows that share no row with the validation windows. Same columns as above.
 
@@ -52,15 +62,41 @@ The 6,827 of 6,850 test windows that share no row with the validation windows. S
 ## Robustness: input sensors hidden at random in each test window
 MAE (mph), mean of the 12 steps: all sensors / only the hidden sensors.
 
+**This table alone is not a fair comparison.** Only `stt_missing` was trained with hidden sensors, with the same kind of hiding and shares up to 50%.
+The other models read 0 mph for a hidden sensor. A simple weekly-profile fill removes most of their loss; see the next table.
+
 | Model | None hidden | 10% hidden | 30% hidden | 50% hidden |
 | --- | --- | --- | --- | --- |
 | gwn | 3.05 ± 0.02 | 3.43 ± 0.05 / 5.31 ± 0.15 | 4.96 ± 0.46 / 7.71 ± 1.76 | 8.01 ± 1.31 / 11.54 ± 2.71 |
 | stt | 2.94 ± 0.01 | 3.13 ± 0.01 / 4.12 ± 0.05 | 3.56 ± 0.05 / 4.40 ± 0.07 | 4.03 ± 0.09 / 4.66 ± 0.08 |
 | stt_missing | 2.90 ± 0.00 | 2.93 ± 0.00 / 3.10 ± 0.01 | 2.99 ± 0.00 / 3.14 ± 0.00 | 3.08 ± 0.00 / 3.21 ± 0.00 |
 
+## Where the test errors are
+MAE (mph) over the 12 steps, mean of the seeds, from the saved test forecasts. The groups were chosen after the test: they
+describe the result and prove nothing by themselves. "Input" means the sensor's own 12 readings before the forecast.
+The 12 single horizons are in `error_groups.csv`, the single sensors in `error_sensors.csv`.
+
+| Group | Share of targets | gwn | stt | stt_missing | stt_missing - gwn | Share of gain over gwn | Share of gain over stt |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| All targets | 100.0% | 3.051 | 2.936 | 2.900 | -0.151 | 100% | 100% |
+| Below 40 mph | 12.3% | 7.796 | 7.668 | 7.407 | -0.389 | 32% | 88% |
+| 40 mph or more | 87.7% | 2.383 | 2.271 | 2.266 | -0.118 | 68% | 12% |
+| Night, 22:00 to 05:59 | 31.7% | 2.349 | 2.280 | 2.273 | -0.076 | 16% | 6% |
+| Weekday rush, 06:00-09:59 and 15:00-18:59 | 26.8% | 4.122 | 3.894 | 3.851 | -0.271 | 48% | 32% |
+| All other times | 41.5% | 2.895 | 2.819 | 2.763 | -0.131 | 36% | 63% |
+| All 12 present | 93.6% | 2.996 | 2.889 | 2.870 | -0.126 | 78% | 48% |
+| 1 to 11 missing | 5.6% | 3.614 | 3.397 | 3.250 | -0.364 | 13% | 22% |
+| All 12 missing | 0.8% | 5.483 | 5.172 | 3.903 | -1.580 | 9% | 29% |
+| No step with all sensors missing | 94.8% | 3.021 | 2.910 | 2.889 | -0.132 | 83% | 56% |
+| At least one such step | 5.2% | 3.607 | 3.413 | 3.105 | -0.501 | 17% | 44% |
+| Sudden drop: last reading 50 mph or more, target below 40 | 1.7% | 19.123 | 18.751 | 18.093 | -1.030 | 12% | 31% |
+| Recovery: last reading below 40 mph, target 50 or more | 1.7% | 11.357 | 10.199 | 10.147 | -1.209 | 14% | 2% |
+
 ## Model selection: validation MAE (mph)
 Lowest validation MAE (mean over the 12 steps and over seeds [1, 2, 3]) among: stt, stt_profile, stt_missing, stt_both. Frozen 2026-12-24T22:56:00+00:00, before the test.
 The last two columns compare the mean of the 12 steps with `stt` on the same seeds.
+**By the rule of the plan, `stt_missing` is tied with `stt_profile` (0.015 behind, seed range 0.031) and with `stt_both` (0.008 behind, seed range 0.011).** It was selected because the plan takes the lowest mean, not because it is clearly better.
+`gwn_dow` is Graph WaveNet with the day of week as an extra input, planned to separate the effect of that input. `gwn_dow` minus `gwn`: +0.014 (no clear difference).
 
 | Model | Seeds | 15 min | 30 min | 60 min | Mean of 12 steps | Minus stt | Clear |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -69,3 +105,39 @@ The last two columns compare the mean of the 12 steps with `stt` on the same see
 | stt_profile | 3 | 2.457 ± 0.010 | 2.746 ± 0.013 | 3.110 ± 0.022 | 2.724 ± 0.016 | -0.019 | no |
 | **stt_missing** (selected) | 3 | 2.443 ± 0.001 | 2.733 ± 0.003 | 3.090 ± 0.009 | 2.709 ± 0.001 | -0.034 | yes |
 | stt_both | 3 | 2.453 ± 0.005 | 2.740 ± 0.008 | 3.095 ± 0.005 | 2.717 ± 0.005 | -0.026 | yes |
+| gwn_dow (validation only, not tested) | 3 | 2.491 ± 0.008 | 2.829 ± 0.009 | 3.199 ± 0.018 | 2.791 ± 0.005 | +0.047 | yes |
+
+## All 18 training runs
+Every finished run, also those that were not selected. Learning curves, settings, commit and checksums are in `training/`.
+
+| Run | Validation MAE | Best epoch | Epochs run | Stopped because | Parameters | Minutes |
+| --- | --- | --- | --- | --- | --- | --- |
+| gwn_seed1 | 2.7687 | 76 | 96 | no improvement | 300,952 | 31 |
+| gwn_seed2 | 2.7753 | 72 | 92 | no improvement | 300,952 | 31 |
+| gwn_seed3 | 2.7846 | 65 | 85 | no improvement | 300,952 | 28 |
+| gwn_dow_seed1 | 2.7882 | 48 | 68 | no improvement | 300,984 | 23 |
+| gwn_dow_seed2 | 2.7961 | 52 | 72 | no improvement | 300,984 | 25 |
+| gwn_dow_seed3 | 2.7874 | 48 | 68 | no improvement | 300,984 | 24 |
+| stt_seed1 | 2.7379 | 25 | 30 | all epochs done | 1,258,932 | 29 |
+| stt_seed2 | 2.7540 | 16 | 26 | no improvement | 1,258,932 | 26 |
+| stt_seed3 | 2.7377 | 21 | 30 | all epochs done | 1,258,932 | 29 |
+| stt_both_seed1 | 2.7124 | 28 | 30 | all epochs done | 1,280,856 | 28 |
+| stt_both_seed2 | 2.7158 | 26 | 30 | all epochs done | 1,280,856 | 30 |
+| stt_both_seed3 | 2.7231 | 30 | 30 | all epochs done | 1,280,856 | 29 |
+| stt_missing_seed1 | 2.7109 | 25 | 30 | all epochs done | 1,258,956 | 29 |
+| stt_missing_seed2 | 2.7091 | 26 | 30 | all epochs done | 1,258,956 | 30 |
+| stt_missing_seed3 | 2.7082 | 30 | 30 | all epochs done | 1,258,956 | 29 |
+| stt_profile_seed1 | 2.7402 | 29 | 30 | all epochs done | 1,280,832 | 29 |
+| stt_profile_seed2 | 2.7088 | 26 | 30 | all epochs done | 1,280,832 | 31 |
+| stt_profile_seed3 | 2.7231 | 30 | 30 | all epochs done | 1,280,832 | 29 |
+
+## Notes
+- "Clear" is a rule of thumb for few seeds, not a significance test. Test differences that are not clear: stt - gwn at 15 min (RMSE), stt - gwn at 15 min (MAPE), stt_missing - stt at 15 min (RMSE), stt_missing - stt at 15 min (MAPE), stt_missing - stt at 60 min (MAPE).
+- The bootstrap covers the choice of days inside this one test period. It says nothing about other seasons or cities.
+- RMSE over the 12 steps is computed over all values together. The Graph WaveNet code averages 12 RMSE values instead. The columns for 15, 30 and 60 minutes are not affected.
+- The settings of the models were not tuned. The weekly profile has two constants (smoothing and prior in `src/features.py`), chosen from a 5 x 3 grid by leave-one-week-out error on the training rows only.
+- Idea 2 was partly motivated by counts of missing readings that included the test period (12.1% there, 7.1% in training). No test score was used for it.
+- "Scored once" holds for the trained models of this version. The simple baselines, and the models of the first version of this repository, were scored on the same test period before.
+- Graph WaveNet stops after 20 epochs without improvement; its authors run all 100. The transformer follows the STAEformer paper, but its 30 epochs, cosine schedule and early stopping are our choices.
+- A GPU and a CPU do not give bit-identical forecasts. Scores agree within 0.01 mph; single forecasts can differ by some mph.
+- The published rows are a selection. Lower errors have been published, for example a 60-minute MAE of 3.098 in https://arxiv.org/abs/2611.03512 (preprint, ST-GFM, mean of five seeds).

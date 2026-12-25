@@ -15,6 +15,9 @@ Writes
 - results/test_daily_errors.csv: error sums per day, used by aggregate.py for the bootstrap.
 - predictions/<run>.npy: float16 mph forecasts (samples, sensors, 12), outside git. The scores are computed from these
   rounded values, so the file reproduces them exactly.
+
+The same checkpoint does not give bit-identical forecasts on a CPU and a GPU, because the GPU runs the transformer in
+16-bit precision. The scores agree within VAL_TOLERANCE, but single forecasts can differ by some mph.
 """
 import argparse
 import csv
@@ -129,6 +132,7 @@ def main(argv=None):
     p.add_argument("--results", type=Path, default=ROOT / "results")
     p.add_argument("--predictions", type=Path, default=ROOT / "predictions")
     args = p.parse_args(argv)
+    torch.set_flush_denormal(True)       # CPU only: about 10 times faster, because weight decay left many denormal weights
     if (ROOT / "GIT_COMMIT").is_file():                                  # written by scripts/pack.py
         os.environ.setdefault("GIT_COMMIT", (ROOT / "GIT_COMMIT").read_text(encoding="utf-8").strip())
 
@@ -136,7 +140,8 @@ def main(argv=None):
     if not frozen_path.is_file():
         sys.exit(f"{frozen_path} not found: run freeze.py first")
     if (out.is_file() or log.is_file()) and not (args.check or args.repeat):
-        sys.exit(f"The test set has already been scored (see {log}). Use --repeat \"reason\" only for a technical fault.")
+        sys.exit(f"The test set has already been scored (see {log}). Use --repeat \"reason\" only for a technical fault, "
+                 "or --results other_folder for models that you trained yourself (see results/README.md).")
     frozen, frozen_sha = read_json(frozen_path), sha256(frozen_path)
 
     data = load_batches(torch.device(args.device), include_test=not args.check)

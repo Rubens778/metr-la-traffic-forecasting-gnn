@@ -114,7 +114,8 @@ def main(argv=None):
     args = p.parse_args(argv)
     out = args.results / "frozen_runs.json"
     if (args.results / "test_log.jsonl").is_file() or (args.results / "test_metrics.json").is_file():
-        sys.exit("The test set has already been scored: the frozen list can no longer change.")
+        sys.exit("The test set has already been scored: the frozen list can no longer change. For models that you trained "
+                 "yourself, use --results other_folder (see results/README.md).")
     if out.is_file() and not args.replace:
         sys.exit(f"{out} exists. Use --replace to choose again; this is allowed only before the test.")
 

@@ -1,5 +1,6 @@
 {
   "note": "Test results on METR-LA as printed in the papers: MAE (mph), RMSE (mph), MAPE (%). Tables read from the PDFs on 2026-12-24.",
+  "stronger_results": "The published rows are a selection. Lower errors have been published, for example a 60-minute MAE of 3.098 in https://arxiv.org/abs/2611.03512 (preprint, ST-GFM, mean of five seeds).",
   "models": [
     {"name": "DCRNN", "authors": "Li et al., 2018", "table": "Table 1", "url": "https://arxiv.org/abs/1707.01926",
      "h3": ["2.77", "5.38", "7.3"], "h6": ["3.15", "6.45", "8.8"], "h12": ["3.60", "7.59", "10.5"]},

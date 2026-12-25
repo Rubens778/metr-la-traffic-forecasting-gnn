@@ -1,0 +1,9 @@
+# Only for scripts/figures.py
+-r requirements.txt
+matplotlib==3.10.9
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+pillow==13.0.0
+pyparsing==3.3.3

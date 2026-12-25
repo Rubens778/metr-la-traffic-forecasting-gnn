@@ -3,6 +3,8 @@
 A NaN or infinite prediction is an error, also where the target is missing: it means the model has diverged.
 The numpy metrics raise. The training loss becomes NaN or infinite, and train.py stops on it; raising here would make
 the GPU wait at every step.
+
+`masked_mae_torch` follows the masked MAE of liyaguang/DCRNN and nnzhan/Graph-WaveNet (MIT, see THIRD_PARTY_NOTICES.md).
 """
 import numpy as np
 import torch

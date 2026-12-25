@@ -8,6 +8,8 @@
 - Targets stay in mph; zeros (= missing readings) are masked in loss and metrics.
 - No imputation: missing readings stay 0 in the inputs, as in the reference
   implementations, so numbers are comparable to the literature.
+
+`asym_adj` and `double_transition` follow util.py of nnzhan/Graph-WaveNet (MIT, see THIRD_PARTY_NOTICES.md).
 """
 from __future__ import annotations
 

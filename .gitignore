@@ -3,6 +3,9 @@ runs/
 logs/
 checkpoints/
 predictions/
+runs_smoke/
+results_rerun/
+predictions_rerun/
 *.pt
 *.tar.gz
 GIT_COMMIT

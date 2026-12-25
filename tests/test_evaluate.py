@@ -12,7 +12,7 @@ import aggregate
 import evaluate
 import freeze
 from src.metrics import horizon_table
-from train import targets
+from train import load_run, predict, targets
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -31,9 +31,7 @@ class Project:
     def __init__(self, folder, fake_runs):
         self.runs, self.results, self.predictions = folder / "runs", folder / "results", folder / "predictions"
         shutil.copytree(fake_runs, self.runs)
-        self.results.mkdir()
-        for name in ("baselines.json", "published.json"):
-            shutil.copy(ROOT / "results" / name, self.results)
+        self.results.mkdir()          # empty, as for a stranger: aggregate.py finds the baselines in results/
 
     def freeze(self, *args):
         freeze.main([*(args or CHOICE), "--runs", str(self.runs), "--results", str(self.results)])
@@ -112,11 +110,20 @@ def test_selected_model_needs_every_seed_too(project):
 
 
 # ---------------------------------------------------------------- evaluate
-def test_check_does_not_use_the_test_set(project):
+def test_check_does_not_use_the_test_set(project, small_batches, monkeypatch):
     project.freeze()
-    before = sorted(project.results.iterdir())
-    project.evaluate("--check")                        # include_test is False, so test windows are not even loaded
+    before, loaded = sorted(project.results.iterdir()), []
+
+    def load(device, include_test):
+        loaded.append(include_test)
+        return small_batches(include_test)
+
+    monkeypatch.setattr(evaluate, "load_batches", load)
+    project.evaluate("--check")
+    assert loaded == [False]                           # the test windows are not even loaded
     assert sorted(project.results.iterdir()) == before and not project.predictions.exists()
+    project.evaluate()
+    assert loaded == [False, True]
 
 
 def test_scores_follow_from_the_saved_predictions(scored, small_batches):
@@ -132,6 +139,19 @@ def test_scores_follow_from_the_saved_predictions(scored, small_batches):
     members = [np.load(scored.predictions / f"{m}.npy").astype(np.float64) for m in e["members"]]
     assert np.allclose(np.load(scored.predictions / f"{name}.npy"), np.mean(members, 0), atol=0.04)      # float16 steps are 0.06 above 64 mph
     assert len(result["robustness"]) == 4 * 3
+
+
+def test_hidden_sensor_scores_cover_only_the_hidden_sensors(scored, small_batches):
+    data, result = small_batches(True), read(scored.results / "test_metrics.json")
+    truth = targets(data, "test")
+    for r in [r for r in result["robustness"] if r["run"] == "gwn_seed2"]:
+        hidden = evaluate.hide_sensors(*truth.shape[:2], r["hidden_share"], 2)
+        error = np.abs(predict(load_run(scored.runs / "gwn_seed2", "cpu", data), data, "test", hidden).astype(np.float64) - truth)
+        for part, sensors in (("all_sensors", np.ones_like(hidden)), ("hidden_sensors", hidden)):
+            for h, step in (("h3", 2), ("h12", 11)):
+                chosen = sensors & (truth[..., step] != 0)
+                assert r[part][h]["MAE"] == pytest.approx(error[..., step][chosen].mean(), rel=1e-6)
+        assert r["all_sensors"] != r["hidden_sensors"]
 
 
 def test_test_set_is_scored_once(project):
@@ -221,6 +241,62 @@ def test_results_of_another_frozen_list_stop_the_table(scored_copy):
     path.write_text(path.read_text(encoding="utf-8") + "\n", encoding="utf-8")
     with pytest.raises(SystemExit, match="another frozen_runs.json"):
         scored_copy.aggregate()
+
+
+def test_parts_of_the_gain_and_ties():
+    val = {"gwn": [2.77, 2.78, 2.79], "stt": [2.74, 2.75, 2.76], "stt_missing": [2.70, 2.71, 2.72], "stt_both": [2.71, 2.72, 2.73]}
+    mae = {"gwn": 3.10, "stt": 3.00, "stt_missing": 2.90}
+    frozen = {"reference": ["gwn", "stt"], "selected": "stt_missing", "seeds": [1, 2, 3],
+              "validation_mae": {c: {"avg_1_12": v} for c, v in val.items()},
+              "selection_val_mae": {"stt": 2.75, "stt_missing": 2.71, "stt_both": 2.72}}
+    test = {"runs": {f"{c}_seed{s}": {"test": {"avg_1_12": {"MAE": m}}} for c, m in mae.items() for s in (1, 2, 3)}}
+    text = aggregate.gain_section(frozen, test)
+    assert "| Test | -0.100 (50%) | -0.100 (50%) | -0.200 |" in text
+    assert "| Validation | -0.030 (43%) | -0.040 (57%) | -0.070 |" in text and "random hiding" in text
+    tied = aggregate.ties(frozen)
+    assert "`stt_both` (0.010 behind, seed range 0.020)" in tied and "`stt`" not in tied
+    assert aggregate.gain_section({**frozen, "selected": "stt"}, test) == ""
+
+
+def test_fair_hidden_sensor_table(tmp_path):
+    frozen = {"reference": ["gwn", "stt"], "seeds": [1, 2], "robustness": {"configs": ["gwn", "stt", "stt_missing"]}}
+    freeze.write_json(tmp_path / "frozen_runs.json", frozen)
+    assert aggregate.fair_hidden_section(tmp_path, frozen) == "" and "next table" not in aggregate.hidden_note(tmp_path, frozen)
+
+    def scores(mae, share):
+        parts = ("all_sensors", "hidden_sensors") if share else ("all_sensors",)
+        return {"hidden_share": share, **{part: {"avg_1_12": {"MAE": mae}} for part in parts}}
+
+    at_half = {("gwn", "zero"): 7.0, ("gwn", "profile"): 4.0, ("stt", "zero"): 5.0, ("stt", "profile"): 4.0, ("stt_missing", "own"): 3.0}
+    entries = [{"config": c, "fill": f, "seed": s, **scores(mae if share else 2.0, share)}
+               for (c, f), mae in at_half.items() for s in (1, 2) for share in (0.0, 0.5)]
+    alone = [{"seed": s, **scores(4.5, share)} for s in (1, 2) for share in (0.0, 0.5)]
+    saved = {"frozen_sha256": freeze.sha256(tmp_path / "frozen_runs.json"), "windows": {"used": 10, "of": 50, "every": 5},
+             "entries": entries, "weekly_profile_alone": alone}
+    path = tmp_path / "validation_hidden_sensors.json"
+    freeze.write_json(path, saved)
+    text = aggregate.fair_hidden_section(tmp_path, frozen)
+    assert "| gwn | weekly profile | 2.00 ± 0.00 | 4.00 ± 0.00 / 4.00 ± 0.00 |" in text
+    assert "75% of the gap between `gwn` and `stt_missing`" in text and "50% of the gap between `stt`" in text
+    note = aggregate.hidden_note(tmp_path, frozen)
+    assert "Only `stt_missing` was trained with hidden sensors" in note and "next table" in note
+    freeze.write_json(path, {**saved, "entries": entries[1:]})
+    with pytest.raises(SystemExit, match="does not cover seeds"):
+        aggregate.fair_hidden_section(tmp_path, frozen)
+    freeze.write_json(path, {**saved, "frozen_sha256": "other"})
+    with pytest.raises(SystemExit, match="another frozen_runs.json"):
+        aggregate.fair_hidden_section(tmp_path, frozen)
+
+
+def test_untested_runs_are_in_the_validation_table(scored_copy):
+    folder = scored_copy.results / "training"
+    folder.mkdir()
+    runs = [{"run": f"gwn_dow_seed{s}", "config": "gwn_dow", "seed": s, "val_mae": dict.fromkeys(freeze.HORIZONS, 50.0 + s),
+             "best_epoch": 1, "epochs_run": 2, "stop_reason": "early_stop", "parameters": 10, "minutes": 1.0} for s in (1, 2, 3)]
+    (folder / "runs.json").write_text(json.dumps({"runs": runs}), encoding="utf-8")
+    scored_copy.aggregate()
+    text = (scored_copy.results / "results_table.md").read_text(encoding="utf-8")
+    assert "| gwn_dow (validation only, not tested) | 3 | 52.000 ± 1.000 |" in text and "| gwn_dow_seed3 | 53.0000 |" in text
 
 
 # ---------------------------------------------------------------- job launcher

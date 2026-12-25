@@ -3,6 +3,8 @@
 Faithful port of the authors' reference implementation (github.com/nnzhan/Graph-WaveNet, model.py):
 8 layers = 4 blocks x 2 layers, dilations 1,2,1,2,..., kernel size 2, diffusion order 2,
 forward + backward transition supports plus a self-adaptive adjacency (node embeddings of size 10).
+
+The original is Copyright (c) 2019 Zonghan Wu, MIT licence. The full notice is in THIRD_PARTY_NOTICES.md.
 """
 import torch
 import torch.nn as nn

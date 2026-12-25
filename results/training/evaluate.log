@@ -1,0 +1,20 @@
+gwn_seed1: validation MAE 2.7687 (recorded 2.7687)
+gwn_seed2: validation MAE 2.7753 (recorded 2.7753)
+gwn_seed3: validation MAE 2.7846 (recorded 2.7846)
+stt_seed1: validation MAE 2.7379 (recorded 2.7379)
+stt_seed2: validation MAE 2.7540 (recorded 2.7540)
+stt_seed3: validation MAE 2.7377 (recorded 2.7377)
+stt_missing_seed1: validation MAE 2.7109 (recorded 2.7109)
+stt_missing_seed2: validation MAE 2.7091 (recorded 2.7091)
+stt_missing_seed3: validation MAE 2.7082 (recorded 2.7082)
+gwn_seed1: test MAE 2.685 / 3.068 / 3.525 / 3.033
+gwn_seed2: test MAE 2.703 / 3.090 / 3.523 / 3.047
+gwn_seed3: test MAE 2.715 / 3.120 / 3.566 / 3.074
+stt_seed1: test MAE 2.650 / 2.961 / 3.333 / 2.932
+stt_seed2: test MAE 2.664 / 2.978 / 3.365 / 2.951
+stt_seed3: test MAE 2.636 / 2.954 / 3.339 / 2.927
+stt_missing_seed1: test MAE 2.615 / 2.924 / 3.293 / 2.896
+stt_missing_seed2: test MAE 2.617 / 2.928 / 3.299 / 2.901
+stt_missing_seed3: test MAE 2.623 / 2.934 / 3.296 / 2.903
+stt_missing_ensemble: test MAE 2.595 / 2.901 / 3.261 / 2.872
+Wrote results/test_metrics.json

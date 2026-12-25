@@ -1,0 +1,33 @@
+{
+  "name": "stt_both",
+  "model": {
+    "backbone": "st_transformer",
+    "embed_dim": 24,
+    "adaptive_dim": 80,
+    "layers": 3,
+    "heads": 4,
+    "ff_dim": 256,
+    "dropout": 0.1,
+    "profile_residual": true,
+    "missing_aware": true
+  },
+  "train": {
+    "batch_size": 16,
+    "lr": 0.001,
+    "schedule": "cosine",
+    "weight_decay": 0.0001,
+    "clip": 5.0,
+    "epochs": 30,
+    "patience": 10,
+    "amp": true,
+    "max_minutes": 240
+  },
+  "hiding": {
+    "p_sensors": 0.3,
+    "max_sensor_share": 0.5,
+    "p_block": 0.1
+  },
+  "seed": 1,
+  "max_batches": 0,
+  "parameters": 1280856
+}
