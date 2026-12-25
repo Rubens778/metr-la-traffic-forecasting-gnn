@@ -63,7 +63,8 @@ The 6,827 of 6,850 test windows that share no row with the validation windows. S
 MAE (mph), mean of the 12 steps: all sensors / only the hidden sensors.
 
 **This table alone is not a fair comparison.** Only `stt_missing` was trained with hidden sensors, with the same kind of hiding and shares up to 50%.
-The other models read 0 mph for a hidden sensor. A simple weekly-profile fill removes most of their loss; see the next table.
+The other models read 0 mph for a hidden sensor. A simple
+weekly-profile fill removes most of their loss; see the next table.
 
 | Model | None hidden | 10% hidden | 30% hidden | 50% hidden |
 | --- | --- | --- | --- | --- |
@@ -71,26 +72,41 @@ The other models read 0 mph for a hidden sensor. A simple weekly-profile fill re
 | stt | 2.94 ± 0.01 | 3.13 ± 0.01 / 4.12 ± 0.05 | 3.56 ± 0.05 / 4.40 ± 0.07 | 4.03 ± 0.09 / 4.66 ± 0.08 |
 | stt_missing | 2.90 ± 0.00 | 2.93 ± 0.00 / 3.10 ± 0.01 | 2.99 ± 0.00 / 3.14 ± 0.00 | 3.08 ± 0.00 / 3.21 ± 0.00 |
 
+### Fair comparison: the same fill for every model (validation)
+MAE (mph), mean of the 12 steps: all sensors / only the hidden sensors. No model was retrained. Hidden and missing inputs
+are replaced by the sensor's weekly profile, taken from the training rows. All models with the same seed lose the same sensors.
+Validation windows: 685 of 3,425, every 5th, so the numbers differ slightly from the table of the model selection.
+With 50% hidden, this fill alone closes 89% of the gap between `gwn` and `stt_missing` and 60% of the gap between `stt` and `stt_missing` (MAE over all sensors).
+
+| Model | Hidden inputs become | None hidden | 10% hidden | 30% hidden | 50% hidden |
+| --- | --- | --- | --- | --- | --- |
+| gwn | 0 mph | 2.78 ± 0.01 | 3.13 ± 0.03 / 5.01 ± 0.22 | 4.85 ± 0.60 / 8.05 ± 2.10 | 8.27 ± 1.57 / 12.42 ± 3.14 |
+| gwn | weekly profile | 2.77 ± 0.01 | 2.87 ± 0.01 / 3.59 ± 0.04 | 3.14 ± 0.02 / 3.75 ± 0.03 | 3.50 ± 0.04 / 3.97 ± 0.04 |
+| stt | 0 mph | 2.75 ± 0.01 | 2.93 ± 0.00 / 3.96 ± 0.03 | 3.35 ± 0.02 / 4.25 ± 0.06 | 3.83 ± 0.02 / 4.52 ± 0.03 |
+| stt | weekly profile | 2.75 ± 0.01 | 2.83 ± 0.01 / 3.39 ± 0.07 | 3.03 ± 0.00 / 3.52 ± 0.04 | 3.28 ± 0.02 / 3.68 ± 0.03 |
+| stt_missing | weekly profile and missing flag (its own) | 2.71 ± 0.00 | 2.75 ± 0.00 / 2.93 ± 0.04 | 2.82 ± 0.01 / 3.00 ± 0.03 | 2.92 ± 0.01 / 3.07 ± 0.01 |
+| Weekly profile alone | - | 4.28 ± 0.00 | 4.28 ± 0.00 / 4.26 ± 0.03 | 4.28 ± 0.00 / 4.27 ± 0.03 | 4.28 ± 0.00 / 4.29 ± 0.01 |
+
 ## Where the test errors are
 MAE (mph) over the 12 steps, mean of the seeds, from the saved test forecasts. The groups were chosen after the test: they
 describe the result and prove nothing by themselves. "Input" means the sensor's own 12 readings before the forecast.
 The 12 single horizons are in `error_groups.csv`, the single sensors in `error_sensors.csv`.
 
-| Group | Share of targets | gwn | stt | stt_missing | stt_missing - gwn | Share of gain over gwn | Share of gain over stt |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| All targets | 100.0% | 3.051 | 2.936 | 2.900 | -0.151 | 100% | 100% |
-| Below 40 mph | 12.3% | 7.796 | 7.668 | 7.407 | -0.389 | 32% | 88% |
-| 40 mph or more | 87.7% | 2.383 | 2.271 | 2.266 | -0.118 | 68% | 12% |
-| Night, 22:00 to 05:59 | 31.7% | 2.349 | 2.280 | 2.273 | -0.076 | 16% | 6% |
-| Weekday rush, 06:00-09:59 and 15:00-18:59 | 26.8% | 4.122 | 3.894 | 3.851 | -0.271 | 48% | 32% |
-| All other times | 41.5% | 2.895 | 2.819 | 2.763 | -0.131 | 36% | 63% |
-| All 12 present | 93.6% | 2.996 | 2.889 | 2.870 | -0.126 | 78% | 48% |
-| 1 to 11 missing | 5.6% | 3.614 | 3.397 | 3.250 | -0.364 | 13% | 22% |
-| All 12 missing | 0.8% | 5.483 | 5.172 | 3.903 | -1.580 | 9% | 29% |
-| No step with all sensors missing | 94.8% | 3.021 | 2.910 | 2.889 | -0.132 | 83% | 56% |
-| At least one such step | 5.2% | 3.607 | 3.413 | 3.105 | -0.501 | 17% | 44% |
-| Sudden drop: last reading 50 mph or more, target below 40 | 1.7% | 19.123 | 18.751 | 18.093 | -1.030 | 12% | 31% |
-| Recovery: last reading below 40 mph, target 50 or more | 1.7% | 11.357 | 10.199 | 10.147 | -1.209 | 14% | 2% |
+| Split by | Group | Share of targets | gwn | stt | stt_missing | stt_missing - gwn | Share of gain over gwn | Share of gain over stt |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| All | All targets | 100.0% | 3.051 | 2.936 | 2.900 | -0.151 | 100% | 100% |
+| True speed | Below 40 mph | 12.3% | 7.796 | 7.668 | 7.407 | -0.389 | 32% | 88% |
+| True speed | 40 mph or more | 87.7% | 2.383 | 2.271 | 2.266 | -0.118 | 68% | 12% |
+| Target time | Night, 22:00 to 05:59 | 31.7% | 2.349 | 2.280 | 2.273 | -0.076 | 16% | 6% |
+| Target time | Weekday rush, 06:00-09:59 and 15:00-18:59 | 26.8% | 4.122 | 3.894 | 3.851 | -0.271 | 48% | 32% |
+| Target time | All other times | 41.5% | 2.895 | 2.819 | 2.763 | -0.131 | 36% | 63% |
+| Own input readings | All 12 present | 93.6% | 2.996 | 2.889 | 2.870 | -0.126 | 78% | 48% |
+| Own input readings | 1 to 11 missing | 5.6% | 3.614 | 3.397 | 3.250 | -0.364 | 13% | 22% |
+| Own input readings | All 12 missing | 0.8% | 5.483 | 5.172 | 3.903 | -1.580 | 9% | 29% |
+| Network outage in the input | No step with all sensors missing | 94.8% | 3.021 | 2.910 | 2.889 | -0.132 | 83% | 56% |
+| Network outage in the input | At least one such step | 5.2% | 3.607 | 3.413 | 3.105 | -0.501 | 17% | 44% |
+| Special cases | Sudden drop: last reading 50 mph or more, target below 40 | 1.7% | 19.123 | 18.751 | 18.093 | -1.030 | 12% | 31% |
+| Special cases | Recovery: last reading below 40 mph, target 50 or more | 1.7% | 11.357 | 10.199 | 10.147 | -1.209 | 14% | 2% |
 
 ## Model selection: validation MAE (mph)
 Lowest validation MAE (mean over the 12 steps and over seeds [1, 2, 3]) among: stt, stt_profile, stt_missing, stt_both. Frozen 2026-12-24T22:56:00+00:00, before the test.
