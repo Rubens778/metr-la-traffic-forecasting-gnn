@@ -1,0 +1,46 @@
+{
+  "config": "stt",
+  "seed": 2,
+  "stop_reason": "early_stop",
+  "epochs_run": 26,
+  "best_epoch": 16,
+  "val": {
+    "h3": {
+      "MAE": 2.481222010241711,
+      "RMSE": 4.866864998721999,
+      "MAPE": 6.509665303225831
+    },
+    "h6": {
+      "MAE": 2.776037355153329,
+      "RMSE": 5.738219067443787,
+      "MAPE": 7.6939662391050865
+    },
+    "h12": {
+      "MAE": 3.147057738672215,
+      "RMSE": 6.71746909774924,
+      "MAPE": 9.027948224155972
+    },
+    "avg_1_12": {
+      "MAE": 2.7540044108153996,
+      "RMSE": 5.7127945622454455,
+      "MAPE": 7.58144652705207
+    }
+  },
+  "val_mean_gate": null,
+  "seconds_per_epoch": 58.94,
+  "minutes": 26.365078639565034,
+  "peak_gpu_gb": 1.481777152,
+  "parameters": 1258932,
+  "max_batches": 0,
+  "environment": {
+    "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+    "git_dirty": false,
+    "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+    "python": "3.12.3",
+    "torch": "2.15.0+cu132",
+    "numpy": "2.5.5",
+    "pandas": "2.2.3",
+    "cuda": "13.2",
+    "device": "NVIDIA GeForce RTX 3090"
+  }
+}

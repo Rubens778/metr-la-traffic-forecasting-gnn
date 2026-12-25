@@ -1,0 +1,280 @@
+{
+  "created": "2026-12-24T22:56:00+00:00",
+  "rule": "Lowest validation MAE (mean over the 12 steps and over seeds [1, 2, 3]) among: stt, stt_profile, stt_missing, stt_both",
+  "selected": "stt_missing",
+  "selection_val_mae": {
+    "stt": 2.7431800397013504,
+    "stt_profile": 2.724022080680978,
+    "stt_missing": 2.709402709077987,
+    "stt_both": 2.717117425619332
+  },
+  "reference": [
+    "gwn",
+    "stt"
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "validation_mae": {
+    "gwn": {
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "h3": [
+        2.4725563044296393,
+        2.4798195227261277,
+        2.4814457848709055
+      ],
+      "h6": [
+        2.806975064467107,
+        2.817569291652967,
+        2.8234094633788844
+      ],
+      "h12": [
+        3.174388485017584,
+        3.1738225982267596,
+        3.2006643292186743
+      ],
+      "avg_1_12": [
+        2.7686948966677942,
+        2.7752556766408563,
+        2.784571493985788
+      ]
+    },
+    "stt": {
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "h3": [
+        2.4650835971242104,
+        2.481222010241711,
+        2.456703984428037
+      ],
+      "h6": [
+        2.7613426814378554,
+        2.776037355153329,
+        2.760663949725524
+      ],
+      "h12": [
+        3.128035554089997,
+        3.147057738672215,
+        3.1316906142431256
+      ],
+      "avg_1_12": [
+        2.7378600071928405,
+        2.7540044108153996,
+        2.73767570109581
+      ]
+    },
+    "stt_profile": {
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "h3": [
+        2.4670304585770033,
+        2.447779191893799,
+        2.4555288171276812
+      ],
+      "h6": [
+        2.7597875127725287,
+        2.733222392314287,
+        2.744461556135166
+      ],
+      "h12": [
+        3.13125077580172,
+        3.087287282487922,
+        3.1127128662273362
+      ],
+      "avg_1_12": [
+        2.740189916833565,
+        2.708826143694227,
+        2.7230501815151413
+      ]
+    },
+    "stt_missing": {
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "h3": [
+        2.441843320439575,
+        2.444093293953012,
+        2.442056500311013
+      ],
+      "h6": [
+        2.7338024553514924,
+        2.7357419218035814,
+        2.7294750530505274
+      ],
+      "h12": [
+        3.0963915898078977,
+        3.0799363208215227,
+        3.093159426741625
+      ],
+      "avg_1_12": [
+        2.7109375263767372,
+        2.709097671817034,
+        2.708172929040191
+      ]
+    },
+    "stt_both": {
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "h3": [
+        2.450386398361353,
+        2.450187383398454,
+        2.458558341015591
+      ],
+      "h6": [
+        2.7337395514511105,
+        2.738653194524626,
+        2.7489332446098977
+      ],
+      "h12": [
+        3.091583825870684,
+        3.0936980969485526,
+        3.101094317091926
+      ],
+      "avg_1_12": [
+        2.712449736261672,
+        2.715818112999353,
+        2.7230844275969703
+      ]
+    }
+  },
+  "runs": [
+    {
+      "run": "gwn_seed1",
+      "config": "gwn",
+      "seed": 1,
+      "val_mae": 2.7686948966677942,
+      "best_epoch": 76,
+      "stop_reason": "early_stop",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "398441a80b87f6d9b82ac8ce61c20917898be506f83263aa4a9201eaf50bed15"
+    },
+    {
+      "run": "gwn_seed2",
+      "config": "gwn",
+      "seed": 2,
+      "val_mae": 2.7752556766408563,
+      "best_epoch": 72,
+      "stop_reason": "early_stop",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "922f472d2179455cca06bcac94df150dad9ba63f73ca94629b0d5a35669f9684"
+    },
+    {
+      "run": "gwn_seed3",
+      "config": "gwn",
+      "seed": 3,
+      "val_mae": 2.784571493985788,
+      "best_epoch": 65,
+      "stop_reason": "early_stop",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "a317caa96726606135dd3d75c572416ae64e359b000e192805505c3926131f8c"
+    },
+    {
+      "run": "stt_seed1",
+      "config": "stt",
+      "seed": 1,
+      "val_mae": 2.7378600071928405,
+      "best_epoch": 25,
+      "stop_reason": "completed",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "28417ca3a524426054b81b5b8eee833956b663920f0a144fc4b0ed3e35f0aff7"
+    },
+    {
+      "run": "stt_seed2",
+      "config": "stt",
+      "seed": 2,
+      "val_mae": 2.7540044108153996,
+      "best_epoch": 16,
+      "stop_reason": "early_stop",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "1871edfe44a8a67f0f8d4d29ad2eb1fe5e9a03ae87023fb7e69ae622ac3dbe50"
+    },
+    {
+      "run": "stt_seed3",
+      "config": "stt",
+      "seed": 3,
+      "val_mae": 2.73767570109581,
+      "best_epoch": 21,
+      "stop_reason": "completed",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "8f900472ad9ac291f80e0647b2806e468589e917dc4d26fce9326d76369d89eb"
+    },
+    {
+      "run": "stt_missing_seed1",
+      "config": "stt_missing",
+      "seed": 1,
+      "val_mae": 2.7109375263767372,
+      "best_epoch": 25,
+      "stop_reason": "completed",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "3570e3495dc9aaf0d888f771d9f008ad3e3349b66f3c97925754d0e7f9b76d02"
+    },
+    {
+      "run": "stt_missing_seed2",
+      "config": "stt_missing",
+      "seed": 2,
+      "val_mae": 2.709097671817034,
+      "best_epoch": 26,
+      "stop_reason": "completed",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "f2f19e652c48a196b1fd038b54b394117de817f32ffd822318c22e8e410850a8"
+    },
+    {
+      "run": "stt_missing_seed3",
+      "config": "stt_missing",
+      "seed": 3,
+      "val_mae": 2.708172929040191,
+      "best_epoch": 30,
+      "stop_reason": "completed",
+      "git_commit": "8d5464ffbe56bc70fc5d8114568ccd95d5df2a20",
+      "code_sha256": "3d4778d483b7c7fe3f261814a2498c5f2f432f9ee9a3acb56624c26a7e103ab8",
+      "checkpoint_sha256": "8e626c8eef88f183c044e620e5de4e1cc363261282c12473c12d51f87a6c1b51"
+    }
+  ],
+  "ensembles": [
+    {
+      "name": "stt_missing_ensemble",
+      "members": [
+        "stt_missing_seed1",
+        "stt_missing_seed2",
+        "stt_missing_seed3"
+      ]
+    }
+  ],
+  "robustness": {
+    "configs": [
+      "gwn",
+      "stt",
+      "stt_missing"
+    ],
+    "hidden_shares": [
+      0.1,
+      0.3,
+      0.5
+    ]
+  }
+}

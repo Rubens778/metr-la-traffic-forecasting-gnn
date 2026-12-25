@@ -1,0 +1,5 @@
+# Idea 1 only: correction to the calendar profile at the target time.
+extends = "stt"
+
+[model]
+profile_residual = true

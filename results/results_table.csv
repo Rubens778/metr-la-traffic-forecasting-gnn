@@ -1,0 +1,373 @@
+model,kind,horizon,metric,mean,std,seeds,source
+Last observed value,baseline,h3,MAE,3.4932609549590246,,,baselines.json
+Last observed value,baseline,h3,RMSE,6.388045800329507,,,baselines.json
+Last observed value,baseline,h3,MAPE,8.596529165427546,,,baselines.json
+Last observed value,baseline,h6,MAE,4.195297226522006,,,baselines.json
+Last observed value,baseline,h6,RMSE,8.004962752709304,,,baselines.json
+Last observed value,baseline,h6,MAPE,10.827924937003045,,,baselines.json
+Last observed value,baseline,h12,MAE,5.360671770922148,,,baselines.json
+Last observed value,baseline,h12,RMSE,10.276032097187558,,,baselines.json
+Last observed value,baseline,h12,MAPE,14.485373979226676,,,baselines.json
+Last observed value,baseline,avg_1_12,MAE,4.231226868850021,,,baselines.json
+Last observed value,baseline,avg_1_12,RMSE,8.142109374730673,,,baselines.json
+Last observed value,baseline,avg_1_12,MAPE,10.93339657669801,,,baselines.json
+"Historical average (weekly, train only)",baseline,h3,MAE,4.186712044988475,,,baselines.json
+"Historical average (weekly, train only)",baseline,h3,RMSE,7.852100323222828,,,baselines.json
+"Historical average (weekly, train only)",baseline,h3,MAPE,13.033588185111194,,,baselines.json
+"Historical average (weekly, train only)",baseline,h6,MAE,4.186740090320071,,,baselines.json
+"Historical average (weekly, train only)",baseline,h6,RMSE,7.852178351144277,,,baselines.json
+"Historical average (weekly, train only)",baseline,h6,MAPE,13.033625220998275,,,baselines.json
+"Historical average (weekly, train only)",baseline,h12,MAE,4.1869030421910125,,,baselines.json
+"Historical average (weekly, train only)",baseline,h12,RMSE,7.852347932702656,,,baselines.json
+"Historical average (weekly, train only)",baseline,h12,MAPE,13.033897886327756,,,baselines.json
+"Historical average (weekly, train only)",baseline,avg_1_12,MAE,4.186789169191212,,,baselines.json
+"Historical average (weekly, train only)",baseline,avg_1_12,RMSE,7.852196029549986,,,baselines.json
+"Historical average (weekly, train only)",baseline,avg_1_12,MAPE,13.03371046353829,,,baselines.json
+gwn,ours,h3,MAE,2.701026122947899,0.01496996694919203,3,test_metrics.json
+gwn,ours,h3,RMSE,5.160449355221864,0.046037684802595284,3,test_metrics.json
+gwn,ours,h3,MAPE,6.9969436941157435,0.1068204839065413,3,test_metrics.json
+gwn,ours,h6,MAE,3.092897369846573,0.026283960547189764,3,test_metrics.json
+gwn,ours,h6,RMSE,6.218868344044889,0.08603909269680007,3,test_metrics.json
+gwn,ours,h6,MAPE,8.484878017256065,0.1494341648695589,3,test_metrics.json
+gwn,ours,h12,MAE,3.538000436194773,0.024257357349515812,3,test_metrics.json
+gwn,ours,h12,RMSE,7.319068251541299,0.06947797553064586,3,test_metrics.json
+gwn,ours,h12,MAPE,10.192910050987855,0.09405203297341803,3,test_metrics.json
+gwn,ours,avg_1_12,MAE,3.0511949552619373,0.020915530763698915,3,test_metrics.json
+gwn,ours,avg_1_12,RMSE,6.168050016107327,0.06942684155615234,3,test_metrics.json
+gwn,ours,avg_1_12,MAPE,8.344334397725326,0.11098030066031249,3,test_metrics.json
+stt,ours,h3,MAE,2.6499853549852834,0.014251184708297285,3,test_metrics.json
+stt,ours,h3,RMSE,5.120443600013316,0.04163015218250732,3,test_metrics.json
+stt,ours,h3,MAPE,6.885681250651213,0.09108194267262235,3,test_metrics.json
+stt,ours,h6,MAE,2.964185670341657,0.012595102792924811,3,test_metrics.json
+stt,ours,h6,RMSE,6.042836211598822,0.02335202886086906,3,test_metrics.json
+stt,ours,h6,MAPE,8.163012440626975,0.05602640274579425,3,test_metrics.json
+stt,ours,h12,MAE,3.3456377547487555,0.016685636528165005,3,test_metrics.json
+stt,ours,h12,RMSE,7.058678682427787,0.026507632948881057,3,test_metrics.json
+stt,ours,h12,MAPE,9.701911367628071,0.10925423285550559,3,test_metrics.json
+stt,ours,avg_1_12,MAE,2.936490566086338,0.012996729337308933,3,test_metrics.json
+stt,ours,avg_1_12,RMSE,6.0100111943339884,0.026841307347355802,3,test_metrics.json
+stt,ours,avg_1_12,MAPE,8.072264808133315,0.03825560956912234,3,test_metrics.json
+stt_missing,ours,h3,MAE,2.6184489729344147,0.003979908265704833,3,test_metrics.json
+stt_missing,ours,h3,RMSE,5.045255863288595,0.005114160726589983,3,test_metrics.json
+stt_missing,ours,h3,MAPE,6.726063178017988,0.026334825120988517,3,test_metrics.json
+stt_missing,ours,h6,MAE,2.9289743689580967,0.004900220436794191,3,test_metrics.json
+stt_missing,ours,h6,RMSE,5.961260948588119,0.009293999032081036,3,test_metrics.json
+stt_missing,ours,h6,MAPE,7.991098250479681,0.0390499017803196,3,test_metrics.json
+stt_missing,ours,h12,MAE,3.2961807946194455,0.0032015093605401628,3,test_metrics.json
+stt_missing,ours,h12,RMSE,6.955350502719135,0.016300573994134888,3,test_metrics.json
+stt_missing,ours,h12,MAPE,9.49377314020841,0.0649469423753076,3,test_metrics.json
+stt_missing,ours,avg_1_12,MAE,2.8999800685220047,0.003622578901648984,3,test_metrics.json
+stt_missing,ours,avg_1_12,RMSE,5.923534086135315,0.007810280177665269,3,test_metrics.json
+stt_missing,ours,avg_1_12,MAPE,7.895582732527086,0.03920032894386098,3,test_metrics.json
+stt_missing_ensemble,ours_ensemble,h3,MAE,2.595049686927616,,3,test_metrics.json
+stt_missing_ensemble,ours_ensemble,h3,RMSE,4.975927723378193,,3,test_metrics.json
+stt_missing_ensemble,ours_ensemble,h3,MAPE,6.6612673025013365,,3,test_metrics.json
+stt_missing_ensemble,ours_ensemble,h6,MAE,2.9008094108460307,,3,test_metrics.json
+stt_missing_ensemble,ours_ensemble,h6,RMSE,5.867225727705335,,3,test_metrics.json
+stt_missing_ensemble,ours_ensemble,h6,MAPE,7.916042168410842,,3,test_metrics.json
+stt_missing_ensemble,ours_ensemble,h12,MAE,3.261199166432898,,3,test_metrics.json
+stt_missing_ensemble,ours_ensemble,h12,RMSE,6.847561786381177,,3,test_metrics.json
+stt_missing_ensemble,ours_ensemble,h12,MAPE,9.404323526264163,,3,test_metrics.json
+stt_missing_ensemble,ours_ensemble,avg_1_12,MAE,2.8721406785907155,,3,test_metrics.json
+stt_missing_ensemble,ours_ensemble,avg_1_12,RMSE,5.834839537629493,,3,test_metrics.json
+stt_missing_ensemble,ours_ensemble,avg_1_12,MAPE,7.821322421781099,,3,test_metrics.json
+DCRNN,published,h3,MAE,2.77,,,"Table 1, https://arxiv.org/abs/1707.01926"
+DCRNN,published,h3,RMSE,5.38,,,"Table 1, https://arxiv.org/abs/1707.01926"
+DCRNN,published,h3,MAPE,7.3,,,"Table 1, https://arxiv.org/abs/1707.01926"
+DCRNN,published,h6,MAE,3.15,,,"Table 1, https://arxiv.org/abs/1707.01926"
+DCRNN,published,h6,RMSE,6.45,,,"Table 1, https://arxiv.org/abs/1707.01926"
+DCRNN,published,h6,MAPE,8.8,,,"Table 1, https://arxiv.org/abs/1707.01926"
+DCRNN,published,h12,MAE,3.6,,,"Table 1, https://arxiv.org/abs/1707.01926"
+DCRNN,published,h12,RMSE,7.59,,,"Table 1, https://arxiv.org/abs/1707.01926"
+DCRNN,published,h12,MAPE,10.5,,,"Table 1, https://arxiv.org/abs/1707.01926"
+Graph WaveNet,published,h3,MAE,2.69,,,"Table 2, https://arxiv.org/abs/1906.00121"
+Graph WaveNet,published,h3,RMSE,5.15,,,"Table 2, https://arxiv.org/abs/1906.00121"
+Graph WaveNet,published,h3,MAPE,6.9,,,"Table 2, https://arxiv.org/abs/1906.00121"
+Graph WaveNet,published,h6,MAE,3.07,,,"Table 2, https://arxiv.org/abs/1906.00121"
+Graph WaveNet,published,h6,RMSE,6.22,,,"Table 2, https://arxiv.org/abs/1906.00121"
+Graph WaveNet,published,h6,MAPE,8.37,,,"Table 2, https://arxiv.org/abs/1906.00121"
+Graph WaveNet,published,h12,MAE,3.53,,,"Table 2, https://arxiv.org/abs/1906.00121"
+Graph WaveNet,published,h12,RMSE,7.37,,,"Table 2, https://arxiv.org/abs/1906.00121"
+Graph WaveNet,published,h12,MAPE,10.01,,,"Table 2, https://arxiv.org/abs/1906.00121"
+STAEformer,published,h3,MAE,2.65,,,"Table 1, https://arxiv.org/abs/2308.10425"
+STAEformer,published,h3,RMSE,5.11,,,"Table 1, https://arxiv.org/abs/2308.10425"
+STAEformer,published,h3,MAPE,6.85,,,"Table 1, https://arxiv.org/abs/2308.10425"
+STAEformer,published,h6,MAE,2.97,,,"Table 1, https://arxiv.org/abs/2308.10425"
+STAEformer,published,h6,RMSE,6.0,,,"Table 1, https://arxiv.org/abs/2308.10425"
+STAEformer,published,h6,MAPE,8.13,,,"Table 1, https://arxiv.org/abs/2308.10425"
+STAEformer,published,h12,MAE,3.34,,,"Table 1, https://arxiv.org/abs/2308.10425"
+STAEformer,published,h12,RMSE,7.02,,,"Table 1, https://arxiv.org/abs/2308.10425"
+STAEformer,published,h12,MAPE,9.7,,,"Table 1, https://arxiv.org/abs/2308.10425"
+D2STGNN,published,h3,MAE,2.56,,,"Table 3, https://arxiv.org/abs/2206.09112"
+D2STGNN,published,h3,RMSE,4.88,,,"Table 3, https://arxiv.org/abs/2206.09112"
+D2STGNN,published,h3,MAPE,6.48,,,"Table 3, https://arxiv.org/abs/2206.09112"
+D2STGNN,published,h6,MAE,2.9,,,"Table 3, https://arxiv.org/abs/2206.09112"
+D2STGNN,published,h6,RMSE,5.89,,,"Table 3, https://arxiv.org/abs/2206.09112"
+D2STGNN,published,h6,MAPE,7.78,,,"Table 3, https://arxiv.org/abs/2206.09112"
+D2STGNN,published,h12,MAE,3.35,,,"Table 3, https://arxiv.org/abs/2206.09112"
+D2STGNN,published,h12,RMSE,7.03,,,"Table 3, https://arxiv.org/abs/2206.09112"
+D2STGNN,published,h12,MAPE,9.4,,,"Table 3, https://arxiv.org/abs/2206.09112"
+gwn,ours_purged,h3,MAE,2.7041345352460344,0.015051153010859951,3,test_metrics.json
+gwn,ours_purged,h3,RMSE,5.167361486540014,0.046095083046250485,3,test_metrics.json
+gwn,ours_purged,h3,MAPE,7.011097730832447,0.10722407204170346,3,test_metrics.json
+gwn,ours_purged,h6,MAE,3.096958777842985,0.026277592963259305,3,test_metrics.json
+gwn,ours_purged,h6,RMSE,6.2267154553812105,0.08581228295172026,3,test_metrics.json
+gwn,ours_purged,h6,MAPE,8.50248476741796,0.1496835331823395,3,test_metrics.json
+gwn,ours_purged,h12,MAE,3.5430297787338287,0.024004832705525156,3,test_metrics.json
+gwn,ours_purged,h12,RMSE,7.328301751237195,0.069015949365276,3,test_metrics.json
+gwn,ours_purged,h12,MAPE,10.213054849569152,0.09354915851239237,3,test_metrics.json
+gwn,ours_purged,avg_1_12,MAE,3.0550072985675882,0.020860661091813698,3,test_metrics.json
+gwn,ours_purged,avg_1_12,RMSE,6.175686545958615,0.06913073670359633,3,test_metrics.json
+gwn,ours_purged,avg_1_12,MAPE,8.360895214923856,0.1109981748804453,3,test_metrics.json
+stt,ours_purged,h3,MAE,2.6532285782175467,0.014258228268121158,3,test_metrics.json
+stt,ours_purged,h3,RMSE,5.127570156635598,0.041696535890327874,3,test_metrics.json
+stt,ours_purged,h3,MAPE,6.9000603239194405,0.09142536714769427,3,test_metrics.json
+stt,ours_purged,h6,MAE,2.9687496438126857,0.012689320941171537,3,test_metrics.json
+stt,ours_purged,h6,RMSE,6.0519124339716015,0.023564547882049095,3,test_metrics.json
+stt,ours_purged,h6,MAPE,8.181791782445298,0.0565464983081664,3,test_metrics.json
+stt,ours_purged,h12,MAE,3.3515244990643183,0.016789731418740197,3,test_metrics.json
+stt,ours_purged,h12,RMSE,7.0691355149591715,0.026873269764030278,3,test_metrics.json
+stt,ours_purged,h12,MAPE,9.724144102257535,0.10898522922274258,3,test_metrics.json
+stt,ours_purged,avg_1_12,MAE,2.940860276556625,0.013062097276134365,3,test_metrics.json
+stt,ours_purged,avg_1_12,RMSE,6.018787198577559,0.027066024474701255,3,test_metrics.json
+stt,ours_purged,avg_1_12,MAPE,8.090207425608847,0.03854996410807904,3,test_metrics.json
+stt_missing,ours_purged,h3,MAE,2.621594254692834,0.003970292879887358,3,test_metrics.json
+stt_missing,ours_purged,h3,RMSE,5.052233952133981,0.005136554097827093,3,test_metrics.json
+stt_missing,ours_purged,h3,MAPE,6.739845783948844,0.026426043545473298,3,test_metrics.json
+stt_missing,ours_purged,h6,MAE,2.9334638595455114,0.004880021532182358,3,test_metrics.json
+stt_missing,ours_purged,h6,RMSE,5.970219829802631,0.009296079995618286,3,test_metrics.json
+stt_missing,ours_purged,h6,MAPE,8.009341724608483,0.03928584995848599,3,test_metrics.json
+stt_missing,ours_purged,h12,MAE,3.3020374244398276,0.0032906177741473864,3,test_metrics.json
+stt_missing,ours_purged,h12,RMSE,6.9657761484211855,0.01632630801762242,3,test_metrics.json
+stt_missing,ours_purged,h12,MAPE,9.51575547427257,0.06524080928311807,3,test_metrics.json
+stt_missing,ours_purged,avg_1_12,MAE,2.904286517771869,0.0036433364060441866,3,test_metrics.json
+stt_missing,ours_purged,avg_1_12,RMSE,5.932204782889023,0.007884044451380915,3,test_metrics.json
+stt_missing,ours_purged,avg_1_12,MAPE,7.9130382097643555,0.039497680059530305,3,test_metrics.json
+stt_missing_ensemble,ours_purged_ensemble,h3,MAE,2.598130674866718,,3,test_metrics.json
+stt_missing_ensemble,ours_purged_ensemble,h3,RMSE,4.982756250889678,,3,test_metrics.json
+stt_missing_ensemble,ours_purged_ensemble,h3,MAPE,6.674848628821972,,3,test_metrics.json
+stt_missing_ensemble,ours_purged_ensemble,h6,MAE,2.9052246337693024,,3,test_metrics.json
+stt_missing_ensemble,ours_purged_ensemble,h6,RMSE,5.875994623831907,,3,test_metrics.json
+stt_missing_ensemble,ours_purged_ensemble,h6,MAPE,7.934060990087488,,3,test_metrics.json
+stt_missing_ensemble,ours_purged_ensemble,h12,MAE,3.2669985079358783,,3,test_metrics.json
+stt_missing_ensemble,ours_purged_ensemble,h12,RMSE,6.85780699565121,,3,test_metrics.json
+stt_missing_ensemble,ours_purged_ensemble,h12,MAPE,9.426151455602792,,3,test_metrics.json
+stt_missing_ensemble,ours_purged_ensemble,avg_1_12,MAE,2.8763816940307882,,3,test_metrics.json
+stt_missing_ensemble,ours_purged_ensemble,avg_1_12,RMSE,5.843338660367796,,3,test_metrics.json
+stt_missing_ensemble,ours_purged_ensemble,avg_1_12,MAPE,7.83858018529942,,3,test_metrics.json
+gwn,robustness_0.1_all_sensors,h3,MAE,3.0798965889469385,0.030524394879372394,3,test_metrics.json
+gwn,robustness_0.1_all_sensors,h3,RMSE,5.942308392561892,0.03081675523339424,3,test_metrics.json
+gwn,robustness_0.1_all_sensors,h3,MAPE,8.129063108564962,0.3119999333834411,3,test_metrics.json
+gwn,robustness_0.1_all_sensors,h6,MAE,3.44445580383679,0.06975372164164607,3,test_metrics.json
+gwn,robustness_0.1_all_sensors,h6,RMSE,6.915175071567778,0.1784180413524329,3,test_metrics.json
+gwn,robustness_0.1_all_sensors,h6,MAPE,9.853943563471175,0.5039674226739617,3,test_metrics.json
+gwn,robustness_0.1_all_sensors,h12,MAE,3.9002289702518325,0.09732754016193144,3,test_metrics.json
+gwn,robustness_0.1_all_sensors,h12,RMSE,8.027010407643782,0.21165504247508085,3,test_metrics.json
+gwn,robustness_0.1_all_sensors,h12,MAPE,12.01371630524155,0.5183397498378853,3,test_metrics.json
+gwn,robustness_0.1_all_sensors,avg_1_12,MAE,3.425830249152892,0.05190412325461314,3,test_metrics.json
+gwn,robustness_0.1_all_sensors,avg_1_12,RMSE,6.915943045660762,0.12350305160876443,3,test_metrics.json
+gwn,robustness_0.1_all_sensors,avg_1_12,MAPE,9.777760106370195,0.4154743719008873,3,test_metrics.json
+gwn,robustness_0.1_hidden_sensors,h3,MAE,5.672153125557165,0.458012396049474,3,test_metrics.json
+gwn,robustness_0.1_hidden_sensors,h3,RMSE,9.703021487031377,0.6184429719788666,3,test_metrics.json
+gwn,robustness_0.1_hidden_sensors,h3,MAPE,14.14823568070134,0.1902636341770191,3,test_metrics.json
+gwn,robustness_0.1_hidden_sensors,h6,MAE,5.037696468066714,0.06996396847499585,3,test_metrics.json
+gwn,robustness_0.1_hidden_sensors,h6,RMSE,9.083241768793437,0.1689634642844372,3,test_metrics.json
+gwn,robustness_0.1_hidden_sensors,h6,MAPE,13.411051857523026,0.7981343475508093,3,test_metrics.json
+gwn,robustness_0.1_hidden_sensors,h12,MAE,4.910886511038165,0.13997362128868934,3,test_metrics.json
+gwn,robustness_0.1_hidden_sensors,h12,RMSE,9.130482316101947,0.2328865624627259,3,test_metrics.json
+gwn,robustness_0.1_hidden_sensors,h12,MAPE,14.251742001202915,1.0959656712859405,3,test_metrics.json
+gwn,robustness_0.1_hidden_sensors,avg_1_12,MAE,5.305069996954682,0.15470654304718626,3,test_metrics.json
+gwn,robustness_0.1_hidden_sensors,avg_1_12,RMSE,9.41870285495738,0.24535196994021416,3,test_metrics.json
+gwn,robustness_0.1_hidden_sensors,avg_1_12,MAPE,13.996771404016707,0.6010823325437553,3,test_metrics.json
+gwn,robustness_0.3_all_sensors,h3,MAE,4.90977739993574,0.8961872188587573,3,test_metrics.json
+gwn,robustness_0.3_all_sensors,h3,RMSE,9.181871868146695,1.6909731996921142,3,test_metrics.json
+gwn,robustness_0.3_all_sensors,h3,MAPE,12.252830256394056,0.7219089028788609,3,test_metrics.json
+gwn,robustness_0.3_all_sensors,h6,MAE,4.876298598284775,0.37256639981631173,3,test_metrics.json
+gwn,robustness_0.3_all_sensors,h6,RMSE,9.293458805337705,0.6371177649877215,3,test_metrics.json
+gwn,robustness_0.3_all_sensors,h6,MAPE,13.952404044000696,0.6862264143618615,3,test_metrics.json
+gwn,robustness_0.3_all_sensors,h12,MAE,5.127747994138102,0.06475724091796822,3,test_metrics.json
+gwn,robustness_0.3_all_sensors,h12,RMSE,9.983919317187647,0.25932511483021253,3,test_metrics.json
+gwn,robustness_0.3_all_sensors,h12,MAPE,16.49139269351738,1.3300340860227895,3,test_metrics.json
+gwn,robustness_0.3_all_sensors,avg_1_12,MAE,4.959317178175499,0.4597938256623376,3,test_metrics.json
+gwn,robustness_0.3_all_sensors,avg_1_12,RMSE,9.497023956381883,0.8270789201526313,3,test_metrics.json
+gwn,robustness_0.3_all_sensors,avg_1_12,MAPE,14.054829169795275,0.5681802371543445,3,test_metrics.json
+gwn,robustness_0.3_hidden_sensors,h3,MAE,9.164198178473777,3.165868118121467,3,test_metrics.json
+gwn,robustness_0.3_hidden_sensors,h3,RMSE,14.0905707076873,3.779738073279631,3,test_metrics.json
+gwn,robustness_0.3_hidden_sensors,h3,MAPE,20.692762490044714,3.803386051970234,3,test_metrics.json
+gwn,robustness_0.3_hidden_sensors,h6,MAE,7.2889427795031105,1.5016544551322781,3,test_metrics.json
+gwn,robustness_0.3_hidden_sensors,h6,RMSE,12.218899993053334,1.9701989135940323,3,test_metrics.json
+gwn,robustness_0.3_hidden_sensors,h6,MAPE,18.349589336878296,1.354848949177456,3,test_metrics.json
+gwn,robustness_0.3_hidden_sensors,h12,MAE,6.2104411232360555,0.43263986118502556,3,test_metrics.json
+gwn,robustness_0.3_hidden_sensors,h12,RMSE,11.08595215234448,0.5999690946292401,3,test_metrics.json
+gwn,robustness_0.3_hidden_sensors,h12,MAPE,17.96586305631735,0.8673375283694441,3,test_metrics.json
+gwn,robustness_0.3_hidden_sensors,avg_1_12,MAE,7.70750183035415,1.7589773047352775,3,test_metrics.json
+gwn,robustness_0.3_hidden_sensors,avg_1_12,RMSE,12.715800300620097,2.3218712660130825,3,test_metrics.json
+gwn,robustness_0.3_hidden_sensors,avg_1_12,MAPE,19.14220567025492,1.730763610928901,3,test_metrics.json
+gwn,robustness_0.5_all_sensors,h3,MAE,8.893188301360697,1.7817136053730898,3,test_metrics.json
+gwn,robustness_0.5_all_sensors,h3,RMSE,14.6739507416423,2.5464663278643864,3,test_metrics.json
+gwn,robustness_0.5_all_sensors,h3,MAPE,20.15604012982305,1.839529419734756,3,test_metrics.json
+gwn,robustness_0.5_all_sensors,h6,MAE,7.872237763716747,1.2853352671034184,3,test_metrics.json
+gwn,robustness_0.5_all_sensors,h6,RMSE,13.406446137125405,1.6519875776522996,3,test_metrics.json
+gwn,robustness_0.5_all_sensors,h6,MAPE,20.37397571052448,1.0635096683980862,3,test_metrics.json
+gwn,robustness_0.5_all_sensors,h12,MAE,7.0922120926755525,0.8855932461580056,3,test_metrics.json
+gwn,robustness_0.5_all_sensors,h12,RMSE,12.582907811423366,0.7884653512910382,3,test_metrics.json
+gwn,robustness_0.5_all_sensors,h12,MAPE,21.26472768384632,0.9605681225934213,3,test_metrics.json
+gwn,robustness_0.5_all_sensors,avg_1_12,MAE,8.009336152949915,1.3120470704804992,3,test_metrics.json
+gwn,robustness_0.5_all_sensors,avg_1_12,RMSE,13.673879377045125,1.7077106917939933,3,test_metrics.json
+gwn,robustness_0.5_all_sensors,avg_1_12,MAPE,20.551388402256823,0.911884122196153,3,test_metrics.json
+gwn,robustness_0.5_hidden_sensors,h3,MAE,14.266023735478328,3.6119139824990367,3,test_metrics.json
+gwn,robustness_0.5_hidden_sensors,h3,RMSE,19.658189959507272,3.8126032359101645,3,test_metrics.json
+gwn,robustness_0.5_hidden_sensors,h3,MAPE,30.088658668055118,4.4049419689466225,3,test_metrics.json
+gwn,robustness_0.5_hidden_sensors,h6,MAE,11.182389173812,2.6501986855832596,3,test_metrics.json
+gwn,robustness_0.5_hidden_sensors,h6,RMSE,16.765425211166452,2.7966203750871172,3,test_metrics.json
+gwn,robustness_0.5_hidden_sensors,h6,MAPE,26.0531840334998,2.6581107147188887,3,test_metrics.json
+gwn,robustness_0.5_hidden_sensors,h12,MAE,8.561690441132695,1.8605173858766517,3,test_metrics.json
+gwn,robustness_0.5_hidden_sensors,h12,RMSE,14.055385973717799,1.8239575493018207,3,test_metrics.json
+gwn,robustness_0.5_hidden_sensors,h12,MAPE,23.208205714618867,0.8241499633440453,3,test_metrics.json
+gwn,robustness_0.5_hidden_sensors,avg_1_12,MAE,11.539661772429028,2.7123450112029164,3,test_metrics.json
+gwn,robustness_0.5_hidden_sensors,avg_1_12,RMSE,17.18713396599968,2.8700077896508467,3,test_metrics.json
+gwn,robustness_0.5_hidden_sensors,avg_1_12,MAPE,26.68353604744649,2.667448723731631,3,test_metrics.json
+stt,robustness_0.1_all_sensors,h3,MAE,2.8549921751129053,0.016908906679376796,3,test_metrics.json
+stt,robustness_0.1_all_sensors,h3,RMSE,5.661078850567612,0.0466636696538937,3,test_metrics.json
+stt,robustness_0.1_all_sensors,h3,MAPE,7.655654117621011,0.07636168213044701,3,test_metrics.json
+stt,robustness_0.1_all_sensors,h6,MAE,3.1449976592086517,0.00987049592942393,3,test_metrics.json
+stt,robustness_0.1_all_sensors,h6,RMSE,6.504446516329497,0.028207464164219515,3,test_metrics.json
+stt,robustness_0.1_all_sensors,h6,MAPE,8.933743062724181,0.04078260065829122,3,test_metrics.json
+stt,robustness_0.1_all_sensors,h12,MAE,3.4996574137916774,0.009056011820630604,3,test_metrics.json
+stt,robustness_0.1_all_sensors,h12,RMSE,7.447030814635009,0.03861754577588198,3,test_metrics.json
+stt,robustness_0.1_all_sensors,h12,MAPE,10.44528438264034,0.23708905004817057,3,test_metrics.json
+stt,robustness_0.1_all_sensors,avg_1_12,MAE,3.125764821375045,0.012476787272186683,3,test_metrics.json
+stt,robustness_0.1_all_sensors,avg_1_12,RMSE,6.4865472928204255,0.030149448914779033,3,test_metrics.json
+stt,robustness_0.1_all_sensors,avg_1_12,MAPE,8.854583325858428,0.06911805344144514,3,test_metrics.json
+stt,robustness_0.1_hidden_sensors,h3,MAE,4.235491796182071,0.08086531052158623,3,test_metrics.json
+stt,robustness_0.1_hidden_sensors,h3,RMSE,8.433943408447085,0.07759670148023105,3,test_metrics.json
+stt,robustness_0.1_hidden_sensors,h3,MAPE,11.87688636298394,0.28246116619193806,3,test_metrics.json
+stt,robustness_0.1_hidden_sensors,h6,MAE,3.9813102340897757,0.004130407695834715,3,test_metrics.json
+stt,robustness_0.1_hidden_sensors,h6,RMSE,8.196834867120224,0.06312351994026141,3,test_metrics.json
+stt,robustness_0.1_hidden_sensors,h6,MAPE,11.503568065604812,0.2462957013030749,3,test_metrics.json
+stt,robustness_0.1_hidden_sensors,h12,MAE,4.008932798912199,0.044472910250516876,3,test_metrics.json
+stt,robustness_0.1_hidden_sensors,h12,RMSE,8.432976575307086,0.1472213263981687,3,test_metrics.json
+stt,robustness_0.1_hidden_sensors,h12,MAPE,12.10733703024013,0.21590387616686005,3,test_metrics.json
+stt,robustness_0.1_hidden_sensors,avg_1_12,MAE,4.1223550374517846,0.046038789129705326,3,test_metrics.json
+stt,robustness_0.1_hidden_sensors,avg_1_12,RMSE,8.399688072231342,0.05079640295324332,3,test_metrics.json
+stt,robustness_0.1_hidden_sensors,avg_1_12,MAPE,11.913637095160903,0.205231535310419,3,test_metrics.json
+stt,robustness_0.3_all_sensors,h3,MAE,3.342862264904772,0.04548427401717467,3,test_metrics.json
+stt,robustness_0.3_all_sensors,h3,RMSE,6.881368686263305,0.0861737321576537,3,test_metrics.json
+stt,robustness_0.3_all_sensors,h3,MAPE,9.521878809779594,0.07548528625311675,3,test_metrics.json
+stt,robustness_0.3_all_sensors,h6,MAE,3.567965217117958,0.04825802101369522,3,test_metrics.json
+stt,robustness_0.3_all_sensors,h6,RMSE,7.546387078409207,0.12627846881636764,3,test_metrics.json
+stt,robustness_0.3_all_sensors,h6,MAPE,10.64927152165545,0.24905170667329107,3,test_metrics.json
+stt,robustness_0.3_all_sensors,h12,MAE,3.8397581451021794,0.04350503340423362,3,test_metrics.json
+stt,robustness_0.3_all_sensors,h12,RMSE,8.25598107181401,0.11124769296354703,3,test_metrics.json
+stt,robustness_0.3_all_sensors,h12,MAPE,11.89780158753525,0.3902370470868857,3,test_metrics.json
+stt,robustness_0.3_all_sensors,avg_1_12,MAE,3.558664229683521,0.04823579230602358,3,test_metrics.json
+stt,robustness_0.3_all_sensors,avg_1_12,RMSE,7.525033199370848,0.11176822479723701,3,test_metrics.json
+stt,robustness_0.3_all_sensors,avg_1_12,MAPE,10.574613722109314,0.22666150796916487,3,test_metrics.json
+stt,robustness_0.3_hidden_sensors,h3,MAE,4.537824589823293,0.1116418178780775,3,test_metrics.json
+stt,robustness_0.3_hidden_sensors,h3,RMSE,9.187118989743826,0.12360945480122666,3,test_metrics.json
+stt,robustness_0.3_hidden_sensors,h3,MAPE,13.40314830219864,0.02152145578720691,3,test_metrics.json
+stt,robustness_0.3_hidden_sensors,h6,MAE,4.286776036655264,0.04111519467851347,3,test_metrics.json
+stt,robustness_0.3_hidden_sensors,h6,RMSE,8.971812523003216,0.05683238629669333,3,test_metrics.json
+stt,robustness_0.3_hidden_sensors,h6,MAPE,12.925066658601764,0.054526919001427324,3,test_metrics.json
+stt,robustness_0.3_hidden_sensors,h12,MAE,4.253244415970236,0.016751248199137078,3,test_metrics.json
+stt,robustness_0.3_hidden_sensors,h12,RMSE,9.040030596863074,0.04271038437685042,3,test_metrics.json
+stt,robustness_0.3_hidden_sensors,h12,MAPE,13.214826296236032,0.11529514580983645,3,test_metrics.json
+stt,robustness_0.3_hidden_sensors,avg_1_12,MAE,4.401314721931008,0.06897458212097174,3,test_metrics.json
+stt,robustness_0.3_hidden_sensors,avg_1_12,RMSE,9.096211052327254,0.062372703682479144,3,test_metrics.json
+stt,robustness_0.3_hidden_sensors,avg_1_12,MAPE,13.263403087510229,0.03883036138917647,3,test_metrics.json
+stt,robustness_0.5_all_sensors,h3,MAE,3.9031551916923615,0.08407105826609274,3,test_metrics.json
+stt,robustness_0.5_all_sensors,h3,RMSE,8.15820642707741,0.17081126309130143,3,test_metrics.json
+stt,robustness_0.5_all_sensors,h3,MAPE,11.706620973346404,0.24967855814883366,3,test_metrics.json
+stt,robustness_0.5_all_sensors,h6,MAE,4.038105978890563,0.09308692844477186,3,test_metrics.json
+stt,robustness_0.5_all_sensors,h6,RMSE,8.625017444662413,0.23426828437834188,3,test_metrics.json
+stt,robustness_0.5_all_sensors,h6,MAPE,12.505310910080164,0.4740223446651694,3,test_metrics.json
+stt,robustness_0.5_all_sensors,h12,MAE,4.184355504187508,0.07347704447007641,3,test_metrics.json
+stt,robustness_0.5_all_sensors,h12,RMSE,9.027790106629338,0.16268529906947948,3,test_metrics.json
+stt,robustness_0.5_all_sensors,h12,MAPE,13.26708309439401,0.4922358925885109,3,test_metrics.json
+stt,robustness_0.5_all_sensors,avg_1_12,MAE,4.032739220436853,0.08546548108839164,3,test_metrics.json
+stt,robustness_0.5_all_sensors,avg_1_12,RMSE,8.579211664017606,0.19587140934055974,3,test_metrics.json
+stt,robustness_0.5_all_sensors,avg_1_12,MAPE,12.425074737364506,0.398721375052936,3,test_metrics.json
+stt,robustness_0.5_hidden_sensors,h3,MAE,4.811774386353019,0.12418066224407312,3,test_metrics.json
+stt,robustness_0.5_hidden_sensors,h3,RMSE,9.82884731027331,0.2066488351935731,3,test_metrics.json
+stt,robustness_0.5_hidden_sensors,h3,MAPE,14.775897602940793,0.2789920632962723,3,test_metrics.json
+stt,robustness_0.5_hidden_sensors,h6,MAE,4.5796264649189835,0.0873479738242868,3,test_metrics.json
+stt,robustness_0.5_hidden_sensors,h6,RMSE,9.657654744374542,0.19509171217607651,3,test_metrics.json
+stt,robustness_0.5_hidden_sensors,h6,MAPE,14.30120216156386,0.3990727808583727,3,test_metrics.json
+stt,robustness_0.5_hidden_sensors,h12,MAE,4.476235835399731,0.034163846325151646,3,test_metrics.json
+stt,robustness_0.5_hidden_sensors,h12,RMSE,9.569167349800525,0.06706914041644955,3,test_metrics.json
+stt,robustness_0.5_hidden_sensors,h12,MAPE,14.20474743351214,0.2285628311334381,3,test_metrics.json
+stt,robustness_0.5_hidden_sensors,avg_1_12,MAE,4.659962471852924,0.08417316892855266,3,test_metrics.json
+stt,robustness_0.5_hidden_sensors,avg_1_12,RMSE,9.709340942040578,0.15897234701286425,3,test_metrics.json
+stt,robustness_0.5_hidden_sensors,avg_1_12,MAPE,14.499987720293674,0.2891510266430895,3,test_metrics.json
+stt_missing,robustness_0.1_all_sensors,h3,MAE,2.6539685298352533,0.003485097648282721,3,test_metrics.json
+stt_missing,robustness_0.1_all_sensors,h3,RMSE,5.137440962417096,0.0054954943244867474,3,test_metrics.json
+stt_missing,robustness_0.1_all_sensors,h3,MAPE,6.846167006913114,0.029016056017463408,3,test_metrics.json
+stt_missing,robustness_0.1_all_sensors,h6,MAE,2.9508575216632646,0.005491996791668078,3,test_metrics.json
+stt_missing,robustness_0.1_all_sensors,h6,RMSE,6.009153876711088,0.011699721815866529,3,test_metrics.json
+stt_missing,robustness_0.1_all_sensors,h6,MAPE,8.061580225412563,0.04395707166581955,3,test_metrics.json
+stt_missing,robustness_0.1_all_sensors,h12,MAE,3.3110161268284486,0.003942087471570967,3,test_metrics.json
+stt_missing,robustness_0.1_all_sensors,h12,RMSE,6.983524781931891,0.015096538311617601,3,test_metrics.json
+stt_missing,robustness_0.1_all_sensors,h12,MAPE,9.544174137258706,0.062483558219436255,3,test_metrics.json
+stt_missing,robustness_0.1_all_sensors,avg_1_12,MAE,2.927245551268158,0.003912738847139107,3,test_metrics.json
+stt_missing,robustness_0.1_all_sensors,avg_1_12,RMSE,5.983070307257907,0.008680356469574893,3,test_metrics.json
+stt_missing,robustness_0.1_all_sensors,avg_1_12,MAPE,7.98801454781671,0.041381846142953066,3,test_metrics.json
+stt_missing,robustness_0.1_hidden_sensors,h3,MAE,2.9044201086836403,0.012172914384171936,3,test_metrics.json
+stt_missing,robustness_0.1_hidden_sensors,h3,RMSE,5.719881440358257,0.013647877226906193,3,test_metrics.json
+stt_missing,robustness_0.1_hidden_sensors,h3,MAPE,7.627801278041905,0.02036264625088532,3,test_metrics.json
+stt_missing,robustness_0.1_hidden_sensors,h6,MAE,3.0602211535509896,0.021461485420205238,3,test_metrics.json
+stt_missing,robustness_0.1_hidden_sensors,h6,RMSE,6.198090015784029,0.0429738528443541,3,test_metrics.json
+stt_missing,robustness_0.1_hidden_sensors,h6,MAPE,8.359695658685705,0.0967274853433229,3,test_metrics.json
+stt_missing,robustness_0.1_hidden_sensors,h12,MAE,3.3686703922343244,0.011639403038245708,3,test_metrics.json
+stt_missing,robustness_0.1_hidden_sensors,h12,RMSE,7.050331820002824,0.009521591552317053,3,test_metrics.json
+stt_missing,robustness_0.1_hidden_sensors,h12,MAPE,9.696951472071897,0.059807611400710205,3,test_metrics.json
+stt_missing,robustness_0.1_hidden_sensors,avg_1_12,MAE,3.097611351570347,0.008878982468320576,3,test_metrics.json
+stt_missing,robustness_0.1_hidden_sensors,avg_1_12,RMSE,6.31003051937127,0.0006519185554055051,3,test_metrics.json
+stt_missing,robustness_0.1_hidden_sensors,avg_1_12,MAPE,8.504547370081363,0.03608000796169652,3,test_metrics.json
+stt_missing,robustness_0.3_all_sensors,h3,MAE,2.7395575151536082,0.003390519871345423,3,test_metrics.json
+stt_missing,robustness_0.3_all_sensors,h3,RMSE,5.357985246519291,0.001965785349494048,3,test_metrics.json
+stt_missing,robustness_0.3_all_sensors,h3,MAPE,7.149517507415099,0.03724461709763518,3,test_metrics.json
+stt_missing,robustness_0.3_all_sensors,h6,MAE,3.006571904514845,0.004933363218213305,3,test_metrics.json
+stt_missing,robustness_0.3_all_sensors,h6,RMSE,6.133347819966398,0.01071327768097341,3,test_metrics.json
+stt_missing,robustness_0.3_all_sensors,h6,MAPE,8.2549033766562,0.053441432338966095,3,test_metrics.json
+stt_missing,robustness_0.3_all_sensors,h12,MAE,3.347727487616939,0.006214398991831748,3,test_metrics.json
+stt_missing,robustness_0.3_all_sensors,h12,RMSE,7.0554857479529725,0.02381054898652206,3,test_metrics.json
+stt_missing,robustness_0.3_all_sensors,h12,MAPE,9.681750049721757,0.07922944850285178,3,test_metrics.json
+stt_missing,robustness_0.3_all_sensors,avg_1_12,MAE,2.9926923532597534,0.004935938692509772,3,test_metrics.json
+stt_missing,robustness_0.3_all_sensors,avg_1_12,RMSE,6.127970112639628,0.012768794772597125,3,test_metrics.json
+stt_missing,robustness_0.3_all_sensors,avg_1_12,MAPE,8.222309600420607,0.05488566530893869,3,test_metrics.json
+stt_missing,robustness_0.3_hidden_sensors,h3,MAE,2.957998259221334,0.003629978507595048,3,test_metrics.json
+stt_missing,robustness_0.3_hidden_sensors,h3,RMSE,5.866237452921843,0.018450497829410425,3,test_metrics.json
+stt_missing,robustness_0.3_hidden_sensors,h3,MAPE,7.866663774233138,0.0597119610152936,3,test_metrics.json
+stt_missing,robustness_0.3_hidden_sensors,h6,MAE,3.113439208910775,0.007078869678219727,3,test_metrics.json
+stt_missing,robustness_0.3_hidden_sensors,h6,RMSE,6.3317802598057265,0.014848772742608797,3,test_metrics.json
+stt_missing,robustness_0.3_hidden_sensors,h6,MAPE,8.545563998344294,0.11077050167637767,3,test_metrics.json
+stt_missing,robustness_0.3_hidden_sensors,h12,MAE,3.4014678685443656,0.005295446397838967,3,test_metrics.json
+stt_missing,robustness_0.3_hidden_sensors,h12,RMSE,7.122312139325885,0.040467900240553904,3,test_metrics.json
+stt_missing,robustness_0.3_hidden_sensors,h12,MAPE,9.802140226509001,0.10774335569320728,3,test_metrics.json
+stt_missing,robustness_0.3_hidden_sensors,avg_1_12,MAE,3.1436238688754465,0.0028978942065739895,3,test_metrics.json
+stt_missing,robustness_0.3_hidden_sensors,avg_1_12,RMSE,6.4177616931549535,0.021071338854900114,3,test_metrics.json
+stt_missing,robustness_0.3_hidden_sensors,avg_1_12,MAPE,8.689327535780095,0.09183250434545417,3,test_metrics.json
+stt_missing,robustness_0.5_all_sensors,h3,MAE,2.856447638663751,0.003859410494959142,3,test_metrics.json
+stt_missing,robustness_0.5_all_sensors,h3,RMSE,5.670562296768593,0.014658659083091063,3,test_metrics.json
+stt_missing,robustness_0.5_all_sensors,h3,MAPE,7.58532317383458,0.025551240831858904,3,test_metrics.json
+stt_missing,robustness_0.5_all_sensors,h6,MAE,3.0870442171796646,0.003451313225843016,3,test_metrics.json
+stt_missing,robustness_0.5_all_sensors,h6,RMSE,6.329967128639857,0.0034767391610067665,3,test_metrics.json
+stt_missing,robustness_0.5_all_sensors,h6,MAPE,8.553115473798004,0.049646415625762164,3,test_metrics.json
+stt_missing,robustness_0.5_all_sensors,h12,MAE,3.4008564857093284,0.0043732496190682126,3,test_metrics.json
+stt_missing,robustness_0.5_all_sensors,h12,RMSE,7.166336977429424,0.010253385015014107,3,test_metrics.json
+stt_missing,robustness_0.5_all_sensors,h12,MAPE,9.87697357206255,0.07758236723637899,3,test_metrics.json
+stt_missing,robustness_0.5_all_sensors,avg_1_12,MAE,3.0838783725721974,0.003323811000034186,3,test_metrics.json
+stt_missing,robustness_0.5_all_sensors,avg_1_12,RMSE,6.341378559183698,0.004137287746944366,3,test_metrics.json
+stt_missing,robustness_0.5_all_sensors,avg_1_12,MAPE,8.559042512334633,0.05435167871531014,3,test_metrics.json
+stt_missing,robustness_0.5_hidden_sensors,h3,MAE,3.0460637384534106,0.0056594514830200044,3,test_metrics.json
+stt_missing,robustness_0.5_hidden_sensors,h3,RMSE,6.114557261545443,0.027209679447321552,3,test_metrics.json
+stt_missing,robustness_0.5_hidden_sensors,h3,MAPE,8.257665062442342,0.02548711889491723,3,test_metrics.json
+stt_missing,robustness_0.5_hidden_sensors,h6,MAE,3.182562886146689,0.0042876831480320905,3,test_metrics.json
+stt_missing,robustness_0.5_hidden_sensors,h6,RMSE,6.520167115861053,0.01755000284993793,3,test_metrics.json
+stt_missing,robustness_0.5_hidden_sensors,h6,MAPE,8.868739934801686,0.02198706629321189,3,test_metrics.json
+stt_missing,robustness_0.5_hidden_sensors,h12,MAE,3.4469305942146473,0.006714520571410042,3,test_metrics.json
+stt_missing,robustness_0.5_hidden_sensors,h12,RMSE,7.227231149379729,0.02955648364196328,3,test_metrics.json
+stt_missing,robustness_0.5_hidden_sensors,h12,MAPE,10.002192486628111,0.07969210942921916,3,test_metrics.json
+stt_missing,robustness_0.5_hidden_sensors,avg_1_12,MAE,3.2123737610173566,0.003511908496998787,3,test_metrics.json
+stt_missing,robustness_0.5_hidden_sensors,avg_1_12,RMSE,6.596580416665888,0.01638306908220304,3,test_metrics.json
+stt_missing,robustness_0.5_hidden_sensors,avg_1_12,MAPE,8.988938030656792,0.06139458606310466,3,test_metrics.json

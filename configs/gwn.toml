@@ -1,0 +1,23 @@
+# Graph WaveNet with the authors' settings (Wu et al. 2019; defaults of nnzhan/Graph-WaveNet train.py).
+# Inputs: speed and time of day. Differences: stops after 20 epochs without a better validation MAE.
+[model]
+backbone = "graph_wavenet"
+dropout = 0.3
+profile_residual = false
+missing_aware = false
+
+[train]
+batch_size = 64
+lr = 1e-3
+schedule = "constant"
+weight_decay = 1e-4
+clip = 5.0
+epochs = 100
+patience = 20
+amp = false
+max_minutes = 240           # safety limit for one run; allows two runs at a time on one GPU
+
+[hiding]                    # used only when missing_aware = true
+p_sensors = 0.3
+max_sensor_share = 0.5
+p_block = 0.1

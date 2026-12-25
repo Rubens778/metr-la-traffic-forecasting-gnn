@@ -1,0 +1,14 @@
+{
+  "note": "Test results on METR-LA as printed in the papers: MAE (mph), RMSE (mph), MAPE (%). Tables read from the PDFs on 2026-12-24.",
+  "stronger_results": "The published rows are a selection. Lower errors have been published, for example a 60-minute MAE of 3.098 in https://arxiv.org/abs/2611.03512 (preprint, ST-GFM, mean of five seeds).",
+  "models": [
+    {"name": "DCRNN", "authors": "Li et al., 2018", "table": "Table 1", "url": "https://arxiv.org/abs/1707.01926",
+     "h3": ["2.77", "5.38", "7.3"], "h6": ["3.15", "6.45", "8.8"], "h12": ["3.60", "7.59", "10.5"]},
+    {"name": "Graph WaveNet", "authors": "Wu et al., 2019", "table": "Table 2", "url": "https://arxiv.org/abs/1906.00121",
+     "h3": ["2.69", "5.15", "6.90"], "h6": ["3.07", "6.22", "8.37"], "h12": ["3.53", "7.37", "10.01"]},
+    {"name": "STAEformer", "authors": "Liu et al., 2023", "table": "Table 1", "url": "https://arxiv.org/abs/2308.10425",
+     "h3": ["2.65", "5.11", "6.85"], "h6": ["2.97", "6.00", "8.13"], "h12": ["3.34", "7.02", "9.70"]},
+    {"name": "D2STGNN", "authors": "Shao et al., 2022", "table": "Table 3", "url": "https://arxiv.org/abs/2206.09112",
+     "h3": ["2.56", "4.88", "6.48"], "h6": ["2.90", "5.89", "7.78"], "h12": ["3.35", "7.03", "9.40"]}
+  ]
+}

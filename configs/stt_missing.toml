@@ -1,0 +1,5 @@
+# Idea 2 only: missing-aware inputs and random hiding in training.
+extends = "stt"
+
+[model]
+missing_aware = true

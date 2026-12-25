@@ -1,0 +1,29 @@
+# STAEformer-style transformer (Liu et al. 2023, arXiv 2308.10425), without the two ideas.
+# From the paper: 3 + 3 layers, 4 heads, embeddings 24 and 80, batch 16, Adam with a rate decaying from 1e-3.
+# The paper does not give the decay: here a short warm-up, then a cosine down to lr/100 over a fixed 30 epochs.
+[model]
+backbone = "st_transformer"
+embed_dim = 24
+adaptive_dim = 80
+layers = 3
+heads = 4
+ff_dim = 256
+dropout = 0.1
+profile_residual = false
+missing_aware = false
+
+[train]
+batch_size = 16
+lr = 1e-3
+schedule = "cosine"
+weight_decay = 1e-4
+clip = 5.0
+epochs = 30
+patience = 10
+amp = true
+max_minutes = 240           # safety limit for one run; allows two runs at a time on one GPU
+
+[hiding]                    # used only when missing_aware = true
+p_sensors = 0.3
+max_sensor_share = 0.5
+p_block = 0.1

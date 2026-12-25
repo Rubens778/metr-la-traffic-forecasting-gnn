@@ -1,0 +1,5 @@
+# Fallback ablation: Graph WaveNet with day of week, idea 2 only.
+extends = "gwn_dow"
+
+[model]
+missing_aware = true
